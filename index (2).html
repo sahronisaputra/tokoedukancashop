@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukanca - Bahan Kimia & Laboratorium | Seller Centre</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            edukanca: {
+              navy: '#0D2B45',
+              teal: '#009688',
+              tealLight: '#00A896',
+              emerald: '#10B981',
+              soft: '#F0FDFA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & subtle utility transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #009688;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="bg-gradient-to-r from-[#0D2B45] via-[#0F3A5E] to-[#00897B] text-white sticky top-0 z-40 shadow-md">
+    <!-- Top Mini Bar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-1.5 pb-1 flex flex-wrap items-center justify-between text-xs text-white/95 border-b border-white/15">
+      <div class="flex items-center gap-3">
+        <button onclick="switchMode('buyer')" id="navTopBuyerBtn" class="hover:underline font-medium flex items-center gap-1">
+          <i class="fa-solid fa-store"></i> Halaman Pembeli
+        </button>
+        <span class="opacity-40">|</span>
+        <button onclick="handleAdminAccess()" id="navTopSellerBtn" class="hover:underline font-medium flex items-center gap-1">
+          <i class="fa-solid fa-shop"></i> Seller Centre (Admin)
+        </button>
+        <span class="opacity-40">|</span>
+        <button onclick="openOrderTrackingModal()" id="navTopTrackBtn" class="hover:underline font-semibold text-emerald-300 flex items-center gap-1">
+          <i class="fa-solid fa-truck-fast"></i> Lacak Pesanan
+        </button>
+      </div>
+      <div class="flex items-center gap-3 mt-1 sm:mt-0">
+        <a id="headerWaLink" href="https://wa.me/6285885463681?text=Halo%20Admin%20Edukanca,%20saya%20ingin%20bertanya%20tentang%20produk%20bahan%20kimia." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 px-2.5 py-0.5 rounded-full font-semibold transition">
+          <i class="fa-brands fa-whatsapp text-emerald-300"></i>
+          <span id="headerStorePhoneText">085885463681</span>
+        </a>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-teal-100">
+          <i class="fa-solid fa-location-dot text-emerald-300"></i>
+          <span id="headerStoreOriginText">Dikirim dari Kab. Tangerang - Pasar Kemis</span>
+        </span>
+        <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-teal-100 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">
+          <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="cloudSyncText">Menghubungkan Cloud...</span>
+        </span>
+        <span id="adminStatusBadge" class="hidden bg-emerald-400 text-[#0D2B45] font-extrabold px-2 py-0.5 rounded-full text-[11px]">
+          <i class="fa-solid fa-user-shield mr-1"></i>Admin Aktif
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3 sm:gap-6">
+      <!-- Brand Logo (Edukanca Custom Erlenmeyer & Molecule Vector + File Fallback) -->
+      <a href="#" onclick="switchMode('buyer'); resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="bg-white px-2.5 py-1.5 rounded-xl flex items-center gap-2 shadow-sm group-hover:scale-[1.02] transition border border-teal-100">
+          <div id="headerLogoContainer" class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
+            <!-- Rendered by JS (Supports uploaded image file or crisp Edukanca vector logo) -->
+          </div>
+          <div class="leading-none pr-1">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0D2B45] block">edukanca</span>
+            <span id="headerSubtitle" class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#00897B] font-bold block mt-0.5">Bahan Kimia & Laboratorium</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Search Bar (Visible in Buyer Mode) -->
+      <div id="buyerSearchWrapper" class="flex-1 max-w-2xl">
+        <div class="bg-white rounded-xl p-1 flex items-center shadow-inner">
+          <input 
+            type="text" 
+            id="searchInput" 
+            oninput="handleSearchInput()"
+            placeholder="Cari bahan kimia (HCl, NaOH, Etanol, Texapon, Aquades)..." 
+            class="w-full px-3 py-1.5 text-sm text-slate-800 focus:outline-none rounded-l-lg"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-600 px-2">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button onclick="handleSearchInput()" class="bg-[#009688] hover:bg-[#00796B] text-white px-4 sm:px-5 py-1.5 rounded-lg transition flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Cart Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Track Order Quick Button -->
+        <button 
+          onclick="openOrderTrackingModal()" 
+          class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+          title="Lacak Status Pengiriman Pesanan"
+        >
+          <i class="fa-solid fa-magnifying-glass-location text-emerald-300"></i>
+          <span class="hidden sm:inline">Lacak Pesanan</span>
+        </button>
+
+        <!-- Quick Mode Toggle Pill -->
+        <div class="bg-black/20 p-1 rounded-xl flex items-center text-xs font-semibold">
+          <button 
+            id="tabBtnBuyer" 
+            onclick="switchMode('buyer')" 
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white text-[#0D2B45] shadow-sm transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-bag-shopping text-[#009688]"></i>
+            <span class="hidden md:inline">Toko</span>
+          </button>
+          <button 
+            id="tabBtnAdmin" 
+            onclick="handleAdminAccess()" 
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-gauge-high"></i>
+            <span class="hidden md:inline">Admin</span>
+          </button>
+        </div>
+
+        <!-- Cart Button -->
+        <button 
+          id="cartNavBtn"
+          onclick="toggleCartDrawer(true)" 
+          class="relative p-2.5 rounded-xl hover:bg-white/15 transition flex items-center justify-center"
+          aria-label="Keranjang Belanja"
+        >
+          <i class="fa-solid fa-cart-shopping text-xl sm:text-2xl"></i>
+          <span id="cartBadgeCount" class="absolute -top-0.5 -right-0.5 bg-emerald-400 text-[#0D2B45] font-extrabold text-[11px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow border border-[#0D2B45]">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ============================================================
+         VIEW 1: MODE PEMBELI (HALAMAN TOKO)
+    ============================================================ -->
+    <section id="buyerView" class="space-y-6 animate-fade-in">
+      
+      <!-- Promo Banner Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <!-- Main Hero Banner -->
+        <div class="lg:col-span-2 bg-gradient-to-r from-[#0D2B45] via-[#123D63] to-[#009688] rounded-2xl p-5 sm:p-7 text-white relative overflow-hidden shadow-sm flex flex-col justify-between min-h-[195px]">
+          <div class="relative z-10 max-w-lg">
+            <span class="inline-block bg-emerald-400 text-[#0D2B45] font-extrabold text-[11px] uppercase px-2.5 py-0.5 rounded-full mb-2 tracking-wide">
+              <i class="fa-solid fa-flask-vial mr-1"></i>Edukanca Bahan Kimia & Laboratorium
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+              Supplier Bahan Kimia Industri, Sabun & Reagen Lab!
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mb-3">
+              Tersedia kemasan eceran hingga grosir jerigen/karung. Dikirim langsung dari gudang kami di <strong class="text-emerald-300">Sukamantri, Pasar Kemis - Kab. Tangerang</strong>.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="document.getElementById('catalogSection').scrollIntoView({behavior: 'smooth'})" class="bg-emerald-400 hover:bg-emerald-300 text-[#0D2B45] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition inline-flex items-center gap-2">
+                Lihat Katalog Bahan <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="openOrderTrackingModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-truck-fast text-emerald-300"></i> Lacak Pesanan
+              </button>
+              <span class="text-[11px] bg-white/10 border border-white/20 px-3 py-1.5 rounded-xl text-teal-100">
+                <i class="fa-solid fa-shield-check text-emerald-300 mr-1"></i>COA & MSDS Ready
+              </span>
+            </div>
+          </div>
+          <!-- Decorative Circles & Icon -->
+          <div class="absolute -right-8 -bottom-10 w-48 h-48 bg-teal-400/15 rounded-full pointer-events-none"></div>
+          <div class="absolute right-6 top-6 text-white/15 text-7xl sm:text-8xl pointer-events-none">
+            <i class="fa-solid fa-atom"></i>
+          </div>
+        </div>
+
+        <!-- Side Mini Banners -->
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-3">
+          <div onclick="filterByCategory('Pelarut (Solvent)')" class="cursor-pointer bg-gradient-to-r from-[#00897B] to-[#00A896] rounded-2xl p-4 text-white flex items-center justify-between shadow-sm hover:opacity-95 transition">
+            <div>
+              <span class="text-[10px] font-bold uppercase bg-[#0D2B45]/30 px-2 py-0.5 rounded">Solvent & Alkohol</span>
+              <h3 class="font-bold text-sm sm:text-base mt-1">Etanol, IPA & Aseton</h3>
+              <p class="text-xs text-teal-50">Kemasan 1L - 5L Segel</p>
+            </div>
+            <i class="fa-solid fa-bottle-droplet text-3xl text-white/85"></i>
+          </div>
+          <div onclick="filterByCategory('Bahan Kimia Industri & Sabun')" class="cursor-pointer bg-gradient-to-r from-[#0F3A5E] to-[#1D5B8A] rounded-2xl p-4 text-white flex items-center justify-between shadow-sm hover:opacity-95 transition">
+            <div>
+              <span class="text-[10px] font-bold uppercase bg-emerald-400 text-[#0D2B45] px-2 py-0.5 rounded">Bahan Baku Sabun</span>
+              <h3 class="font-bold text-sm sm:text-base mt-1">Texapon, Sitrun & Soda Ash</h3>
+              <p class="text-xs text-slate-200">Kualitas Industri & Food Grade</p>
+            </div>
+            <i class="fa-solid fa-vials text-3xl text-emerald-300"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Origin, Safety & Logistics Info Strip -->
+      <div class="bg-teal-50/80 border border-teal-200 rounded-2xl px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs text-slate-700">
+        <div class="flex items-start sm:items-center gap-2 font-semibold text-[#0D2B45]">
+          <i class="fa-solid fa-warehouse text-[#009688] text-base mt-0.5 sm:mt-0"></i>
+          <div>
+            <span class="font-bold">Lokasi Gudang Edukanca:</span>
+            <span id="storeBannerAddressText" class="text-slate-600 font-normal ml-1">Cluster Sukamantri Residence Blok D No. 11, RT 002 RW 019, Desa/Kel. Sukamantri, Kec. Pasar Kemis, Kabupaten Tangerang, Banten</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold shrink-0">
+          <a id="bannerWaLink" href="https://wa.me/6285885463681?text=Halo%20Admin%20Edukanca,%20saya%20ingin%20konsultasi%20stok%20bahan%20kimia." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg transition inline-flex items-center gap-1.5 shadow-2xs">
+            <i class="fa-brands fa-whatsapp"></i> Chat WA: <span id="bannerStorePhoneText">085885463681</span>
+          </a>
+          <span class="bg-white px-2.5 py-1 rounded-lg border border-teal-100 text-[#0D2B45]"><i class="fa-solid fa-motorcycle text-[#009688] mr-1"></i>Instan / Same Day</span>
+          <span class="bg-white px-2.5 py-1 rounded-lg border border-teal-100 text-[#0D2B45]"><i class="fa-solid fa-truck text-[#009688] mr-1"></i>Kargo Darat</span>
+          <span class="bg-white px-2.5 py-1 rounded-lg border border-teal-100 text-[#0D2B45]"><i class="fa-solid fa-qrcode text-[#009688] mr-1"></i>COD, QRIS & Bank</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-[#009688]"></i> Kategori Bahan Kimia
+          </h2>
+          <span id="activeFilterLabel" class="text-xs text-[#009688] font-bold">Semua Kategori</span>
+        </div>
+        <div id="categoryFilterContainer" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Category buttons rendered via JS -->
+        </div>
+
+        <!-- Quick Hazard / Sifat Bahan Filter Bar -->
+        <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-triangle-exclamation text-[#009688]"></i> Sifat Bahan:
+          </span>
+          <div id="hazardFilterContainer" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <!-- Hazard filter buttons rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Catalog Section -->
+      <div id="catalogSection" class="space-y-4">
+        <div class="bg-white rounded-xl px-4 py-3 shadow-sm border-b-2 border-[#009688] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[#0D2B45] font-extrabold text-base sm:text-lg uppercase tracking-wide">Katalog Bahan Kimia & Lab</span>
+            <span id="productCountBadge" class="bg-teal-100 text-[#0D2B45] text-xs font-bold px-2.5 py-0.5 rounded-full">0 Bahan</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <label for="sortSelect" class="text-slate-500 font-medium">Urutkan:</label>
+            <select id="sortSelect" onchange="renderProductGrid()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none focus:border-[#009688]">
+              <option value="newest">Terbaru</option>
+              <option value="price-asc">Harga: Rendah ke Tinggi</option>
+              <option value="price-desc">Harga: Tinggi ke Rendah</option>
+              <option value="bestseller">Terlaris</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+          <!-- Product cards injected by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyCatalogState" class="hidden bg-white rounded-2xl p-10 text-center shadow-sm border border-slate-100">
+          <div class="w-16 h-16 bg-teal-50 text-[#009688] rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+            <i class="fa-solid fa-flask"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-1">Bahan Kimia Tidak Ditemukan</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4">Coba kata kunci lain atau pilih kategori "Semua" untuk melihat katalog yang tersedia.</p>
+          <button onclick="resetFilters()" class="bg-[#009688] hover:bg-[#00796B] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
+            Tampilkan Semua Produk
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: MODE ADMIN (SELLER CENTRE / DASHBOARD PENJUAL)
+    ============================================================ -->
+    <section id="adminView" class="hidden space-y-6 animate-fade-in">
+      
+      <!-- Admin Header Banner -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-[#0D2B45] text-emerald-300 text-xs font-bold px-2.5 py-0.5 rounded-md">EDUKANCA SELLER CENTRE</span>
+            <span id="adminCloudStatusPill" class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-[#009688]"></i> Data Permanen Cloud Aktif
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0D2B45]">Dashboard Manajemen Toko</h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Semua perubahan bahan kimia, harga, stok, alamat gudang, dan pesanan otomatis tersimpan permanen di server & sinkron real-time.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl border border-teal-300 bg-teal-50/70 hover:bg-teal-100 text-[#0D2B45] text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-download text-[#009688]"></i> Ekspor Backup JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-upload text-[#009688]"></i> Pulihkan JSON
+            <input type="file" id="importBackupFileInput" accept="application/json,.json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+          <button onclick="resetToDefaultData()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-rotate-left text-[#009688]"></i> Reset Katalog Kimia
+          </button>
+          <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-[#0D2B45] hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-right-from-bracket"></i> Keluar Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-teal-100 text-[#009688] flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">Total Produk</p>
+            <p id="statTotalProducts" class="text-lg sm:text-xl font-extrabold text-slate-900">0</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-[#0D2B45] flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">Total Stok</p>
+            <p id="statTotalStock" class="text-lg sm:text-xl font-extrabold text-slate-900">0</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">Pesanan Masuk</p>
+            <p id="statTotalOrders" class="text-lg sm:text-xl font-extrabold text-slate-900">0</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">Total Pendapatan</p>
+            <p id="statTotalRevenue" class="text-base sm:text-lg font-extrabold text-[#009688]">Rp0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Navigation Tabs -->
+      <div class="flex border-b border-slate-200 bg-white rounded-t-2xl px-4 pt-3 gap-4 overflow-x-auto">
+        <button onclick="switchAdminSubTab('products')" id="adminSubTabProducts" class="pb-3 text-sm font-bold border-b-2 border-[#009688] text-[#0D2B45] flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-flask text-[#009688]"></i> Manajemen Bahan Kimia & Upload
+        </button>
+        <button onclick="switchAdminSubTab('orders')" id="adminSubTabOrders" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-truck-fast"></i> Riwayat Pesanan Masuk
+          <span id="adminOrderCountPill" class="bg-teal-100 text-[#0D2B45] text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button onclick="switchAdminSubTab('settings')" id="adminSubTabSettings" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-store"></i> Profil Toko, Alamat, Kurir & Pembayaran
+        </button>
+      </div>
+
+      <!-- ADMIN TAB 1: UPLOAD FORM & PRODUCT LIST -->
+      <div id="adminProductsPane" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Form Upload / Edit Produk (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <h2 id="formProductTitle" class="text-base sm:text-lg font-extrabold text-[#0D2B45] flex items-center gap-2">
+              <i class="fa-solid fa-circle-plus text-[#009688]"></i> Upload Bahan Kimia Baru
+            </h2>
+            <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden text-xs font-semibold text-slate-500 hover:text-red-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-3.5">
+            <input type="hidden" id="editProductId" value="" />
+
+            <!-- Nama Barang -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Bahan Kimia <span class="text-red-500">*</span></label>
+              <input 
+                type="text" 
+                id="prodName" 
+                required 
+                placeholder="Contoh: Asam Klorida (HCl) 32% / Texapon N70" 
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+              />
+            </div>
+
+            <!-- Kategori / Jenis Barang & Grade -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Jenis / Kategori Kimia <span class="text-red-500">*</span></label>
+                <select 
+                  id="prodCategory" 
+                  required 
+                  class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+                >
+                  <option value="Asam & Basa">Asam & Basa</option>
+                  <option value="Pelarut (Solvent)">Pelarut (Solvent)</option>
+                  <option value="Bahan Kimia Industri & Sabun">Bahan Kimia Industri & Sabun</option>
+                  <option value="Reagen Laboratorium">Reagen Laboratorium</option>
+                  <option value="Alat Lab & APD">Alat Lab & APD</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Grade / Kemurnian <span class="text-red-500">*</span></label>
+                <select 
+                  id="prodGrade" 
+                  required 
+                  class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+                >
+                  <option value="Teknis (Technical)">Teknis (Technical)</option>
+                  <option value="Pro Analis (PA)">Pro Analis (PA)</option>
+                  <option value="Food Grade">Food Grade</option>
+                  <option value="USP / Pharmaceutical">USP / Pharmaceutical</option>
+                  <option value="Standar Lab / APD">Standar Lab / APD</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kemasan & Sifat Bahan -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kemasan / Satuan <span class="text-red-500">*</span></label>
+                <input 
+                  type="text" 
+                  id="prodPackaging" 
+                  required 
+                  placeholder="Contoh: 1 Liter, 5L, 1 kg, 500g" 
+                  class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sifat / Label Bahaya <span class="text-red-500">*</span></label>
+                <select 
+                  id="prodHazard" 
+                  required 
+                  class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+                >
+                  <option value="Aman / Non-B3">Aman / Non-B3</option>
+                  <option value="Korosif">Korosif (Corrosive)</option>
+                  <option value="Mudah Terbakar">Mudah Terbakar (Flammable)</option>
+                  <option value="Oksidator">Oksidator (Oxidizing)</option>
+                  <option value="Cairan">Cairan (Liquid)</option>
+                  <option value="Serbuk / Padat">Serbuk / Padat</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Harga & Stok -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Harga (Rp) <span class="text-red-500">*</span></label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2 text-xs font-bold text-slate-400">Rp</span>
+                  <input 
+                    type="number" 
+                    id="prodPrice" 
+                    min="100" 
+                    step="100"
+                    required 
+                    placeholder="45000" 
+                    class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Stok Tersedia <span class="text-red-500">*</span></label>
+                <input 
+                  type="number" 
+                  id="prodStock" 
+                  min="0" 
+                  required 
+                  placeholder="30" 
+                  class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+                />
+              </div>
+            </div>
+
+            <!-- Upload Foto Barang (File Lokal atau URL) -->
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-dashed border-slate-300 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-700">Foto Produk</label>
+                <div class="flex bg-white rounded-lg p-0.5 border border-slate-200 text-[11px] font-semibold">
+                  <button type="button" id="imgTabFile" onclick="switchImageInputMode('file')" class="px-2.5 py-1 rounded-md bg-[#009688] text-white transition">
+                    Upload File
+                  </button>
+                  <button type="button" id="imgTabUrl" onclick="switchImageInputMode('url')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">
+                    Link URL
+                  </button>
+                </div>
+              </div>
+
+              <!-- File Input -->
+              <div id="imageFileInputWrapper">
+                <input 
+                  type="file" 
+                  id="prodImageFile" 
+                  accept="image/*" 
+                  onchange="handleLocalImageUpload(event)"
+                  class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-100 file:text-[#0D2B45] hover:file:bg-teal-200 cursor-pointer"
+                />
+                <p class="text-[11px] text-slate-400 mt-1">Format JPG, PNG, WEBP (disarankan &lt; 1MB agar hemat penyimpanan browser).</p>
+              </div>
+
+              <!-- URL Input -->
+              <div id="imageUrlInputWrapper" class="hidden">
+                <input 
+                  type="url" 
+                  id="prodImageUrl" 
+                  oninput="handleUrlImagePreview(this.value)"
+                  placeholder="https://contoh.com/gambar-produk.jpg" 
+                  class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#009688]"
+                />
+              </div>
+
+              <!-- Live Image Preview -->
+              <div class="flex items-center gap-3 pt-1">
+                <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
+                  <img id="prodImagePreview" src="https://placehold.co/200x200/F0FDFA/009688?text=Edukanca" alt="Pratinjau" class="w-full h-full object-cover" />
+                </div>
+                <div class="text-xs text-slate-500">
+                  <p class="font-semibold text-slate-700">Pratinjau Gambar</p>
+                  <p id="imageSourceStatus" class="text-[11px] text-slate-400">Menggunakan gambar default jika kosong.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deskripsi Produk -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi, Kegunaan & Info MSDS / Penyimpanan</label>
+              <textarea 
+                id="prodDesc" 
+                rows="3" 
+                placeholder="Tuliskan kadar kemurnian, aplikasi penggunaan, serta petunjuk penyimpanan aman..." 
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688] focus:ring-2 focus:ring-teal-100"
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitProductBtn" class="w-full bg-[#009688] hover:bg-[#00796B] text-white font-bold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span id="submitProductBtnText">Simpan & Tayangkan Bahan Kimia</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Daftar Produk Admin (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0D2B45]">Katalog Bahan Kimia Edukanca</h2>
+            <div class="relative w-full sm:w-64">
+              <input 
+                type="text" 
+                id="adminProductSearch" 
+                oninput="renderAdminProductList()"
+                placeholder="Cari nama bahan, grade, jenis..." 
+                class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#009688]"
+              />
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-2.5 top-2.5"></i>
+            </div>
+          </div>
+
+          <div id="adminProductListContainer" class="space-y-3 max-h-[740px] overflow-y-auto pr-1">
+            <!-- Admin product items injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: RIWAYAT PESANAN MASUK -->
+      <div id="adminOrdersPane" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0D2B45]">Manajemen Pesanan & Progres Pengiriman</h2>
+            <p class="text-xs text-slate-500">Perbarui tahapan pengemasan, input nomor resi/driver, dan kirim notifikasi WA ke pembeli secara real-time.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="adminOrderStatusFilter" onchange="renderAdminOrderList()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-semibold text-slate-700 focus:outline-none focus:border-[#009688]">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+              <option value="Dikonfirmasi & Dikemas">Dikonfirmasi & Dikemas</option>
+              <option value="Dalam Pengiriman">Dalam Pengiriman</option>
+              <option value="Pesanan Selesai">Pesanan Selesai</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+            <div class="relative">
+              <input type="text" id="adminOrderSearchInput" oninput="renderAdminOrderList()" placeholder="Cari ID / Nama / HP..." class="pl-7 pr-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#009688]" />
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-[11px] absolute left-2.5 top-2"></i>
+            </div>
+            <button onclick="exportOrdersCSV()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-file-csv"></i> Ekspor CSV
+            </button>
+          </div>
+        </div>
+        <div id="adminOrderListContainer" class="space-y-4">
+          <!-- Orders injected via JS -->
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: PROFIL TOKO, ALAMAT, KURIR & PEMBAYARAN -->
+      <div id="adminSettingsPane" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-6">
+        <div class="pb-3 border-b border-slate-100">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0D2B45]">Profil Toko, Alamat Gudang, Jasa Pengiriman & Pembayaran</h2>
+          <p class="text-xs text-slate-500">Kelola informasi alamat gudang Edukanca, opsi logistik bahan kimia, serta metode pembayaran.</p>
+        </div>
+
+        <!-- Profil & Alamat Toko Edukanca -->
+        <div class="bg-teal-50/50 border border-teal-200 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-[#0D2B45] flex items-center gap-2">
+              <i class="fa-solid fa-warehouse text-[#009688]"></i> Identitas & Alamat Gudang Pengiriman Toko
+            </h3>
+            <span class="text-[11px] bg-[#0D2B45] text-emerald-300 font-bold px-2.5 py-0.5 rounded-full">Tampil di Header, Struk & Self Pickup</span>
+          </div>
+
+          <form onsubmit="handleSaveStoreProfile(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Toko</label>
+              <input type="text" id="settingStoreName" required class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kota / Kecamatan Asal Pengiriman</label>
+              <input type="text" id="settingStoreOrigin" required class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp / Telepon Admin</label>
+              <input type="text" id="settingStorePhone" required class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ganti Logo Toko (Opsional Upload Gambar)</label>
+              <div class="flex items-center gap-2">
+                <input type="file" id="settingStoreLogoFile" accept="image/*" onchange="handleStoreLogoUpload(event)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0D2B45] file:text-white cursor-pointer" />
+                <button type="button" onclick="resetStoreLogoDefault()" class="text-[11px] text-slate-600 hover:text-red-600 underline shrink-0">Default</button>
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap Toko / Gudang</label>
+              <textarea id="settingStoreAddress" rows="2" required class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]"></textarea>
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="bg-[#0D2B45] hover:bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                <i class="fa-solid fa-floppy-disk text-emerald-300"></i> Simpan Profil & Alamat Toko
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Pengaturan Kurir -->
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-[#0D2B45] flex items-center gap-2">
+              <i class="fa-solid fa-truck-fast text-[#009688]"></i> Jasa Pengiriman Aktif
+            </h3>
+            <div id="adminShippingToggles" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Pengaturan Pembayaran -->
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-[#0D2B45] flex items-center gap-2">
+              <i class="fa-solid fa-wallet text-[#009688]"></i> Metode Pembayaran Aktif
+            </h3>
+            <div id="adminPaymentToggles" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Cadangan Data Permanen (JSON Backup & Restore) -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h3 class="text-sm font-extrabold text-[#0D2B45] flex items-center gap-2">
+            <i class="fa-solid fa-database text-[#009688]"></i> Cadangan & Pemulihan Data Permanen (Arsip Lokal JSON)
+          </h3>
+          <p class="text-xs text-slate-500">Selain tersimpan otomatis di database cloud, Anda dapat mengunduh arsip file JSON seluruh katalog, profil toko, dan pesanan kapan saja.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="exportBackupJSON()" class="bg-[#009688] hover:bg-[#00796B] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xs transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-file-export"></i> Unduh File Backup (.json)
+          </button>
+          <label class="bg-white hover:bg-slate-100 text-[#0D2B45] border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-file-import text-[#009688]"></i> Impor / Pulihkan (.json)
+            <input type="file" accept="application/json,.json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#0D2B45] text-slate-200 mt-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2.5 bg-white px-3 py-2 rounded-xl shadow-xs">
+          <div id="footerLogoContainer" class="w-9 h-9 flex items-center justify-center shrink-0"></div>
+          <div class="leading-none">
+            <span class="text-lg font-extrabold tracking-tight text-[#0D2B45] block">edukanca</span>
+            <span class="text-[9px] uppercase tracking-wider text-[#00897B] font-bold block mt-0.5">Bahan Kimia & Laboratorium</span>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed">
+          Pusat belanja bahan kimia industri, reagen laboratorium, pelarut, bahan baku sabun & alat lab dengan standar pengiriman aman dan pembayaran fleksibel.
+        </p>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-1">
+          <p class="font-bold text-emerald-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot"></i> Alamat Toko & Gudang:
+          </p>
+          <p id="footerStoreAddressText" class="text-slate-200 leading-relaxed">
+            Cluster Sukamantri Residence Blok D No. 11, RT 002 RW 019, Desa/Kel. Sukamantri, Kec. Pasar Kemis, Kabupaten Tangerang, Banten
+          </p>
+          <p class="text-teal-200 pt-1">
+            <a id="footerWaLink" href="https://wa.me/6285885463681" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-300 font-semibold transition">
+              <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i> <span id="footerStorePhoneText">085885463681</span>
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Pengiriman & Pembayaran</h4>
+        <ul class="space-y-2 text-slate-300">
+          <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Kurir Instan (Lalamove, GoSend, GrabExpress)</li>
+          <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Kargo Darat Cairan (JTR, Indah Cargo, Dakota)</li>
+          <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Ambil Sendiri di Gudang Sukamantri, Pasar Kemis</li>
+          <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Bayar COD, QRIS Instan & Transfer Semua Bank</li>
+          <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Tersedia COA & MSDS untuk Kebutuhan Lab</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Seller Centre (Admin)</h4>
+        <p class="text-slate-300 mb-3">Upload bahan kimia baru, atur kemasan, harga, alamat gudang, dan kelola pesanan pelanggan.</p>
+        <button onclick="handleAdminAccess()" class="bg-[#009688] hover:bg-[#00A896] text-white font-bold px-4 py-2 rounded-xl transition inline-flex items-center gap-2 shadow">
+          Buka Seller Centre <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+    <div class="bg-[#081D30] py-3 text-center text-slate-400 border-t border-white/10">
+      &copy; 2026 Edukanca - Bahan Kimia & Laboratorium (Pasar Kemis, Kab. Tangerang). Harap gunakan APD yang sesuai saat menangani bahan kimia.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    id="floatingWaBtn"
+    href="https://wa.me/6285885463681?text=Halo%20Admin%20Edukanca,%20saya%20ingin%20bertanya%20seputar%20produk%20kimia%20%26%20laboratorium."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp Admin Edukanca 085885463681"
+    class="fixed bottom-5 right-5 z-40 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs font-extrabold transition hover:scale-105 border-2 border-white/20"
+  >
+    <i class="fa-brands fa-whatsapp text-lg"></i>
+    <span class="hidden sm:inline">WA Admin: <span id="floatingStorePhoneText">085885463681</span></span>
+  </a>
+
+  <!-- ============================================================
+       MODAL 1: LOGIN ADMIN SEDERHANA
+  ============================================================ -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in relative">
+      <button onclick="closeModal('adminLoginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div id="loginModalLogoContainer" class="w-16 h-16 bg-teal-50 border border-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-3 p-2 shadow-xs">
+          <!-- Edukanca Logo -->
+        </div>
+        <h3 class="text-xl font-extrabold text-[#0D2B45]">Login Edukanca Seller Centre</h3>
+        <p class="text-xs text-slate-500 mt-1">Masuk untuk mengelola bahan kimia, kategori, alamat toko, dan harga.</p>
+      </div>
+
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Username Admin</label>
+          <input type="text" id="adminUsernameInput" required autocomplete="username" placeholder="Masukkan username admin" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]" />
+            <button type="button" onclick="toggleAdminPasswordVisibility()" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-[#009688] transition">
+              <i id="adminPasswordEyeIcon" class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+        <p id="adminLoginError" class="hidden text-xs text-red-600 font-semibold"></p>
+        <button type="submit" class="w-full bg-[#0D2B45] hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl shadow transition text-sm">
+          Masuk ke Dashboard Admin
+        </button>
+        <p class="text-[11px] text-center text-slate-400 pt-1 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-lock text-[#009688]"></i>
+          <span>Akses terbatas hanya untuk pengelola &amp; admin terdaftar Edukanca.</span>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: DETAIL PRODUK
+  ============================================================ -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-fade-in relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('productDetailModal')" class="absolute top-3 right-3 z-10 bg-white/90 hover:bg-white text-slate-700 w-9 h-9 rounded-full shadow flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div id="productDetailContent" class="overflow-y-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Detail injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DRAWER / MODAL 3: KERANJANG BELANJA & CHECKOUT
+  ============================================================ -->
+  <div id="cartDrawerOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cart Header -->
+    <div class="bg-gradient-to-r from-[#0D2B45] to-[#00897B] text-white px-5 py-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-cart-shopping text-xl text-emerald-300"></i>
+        <h3 class="font-extrabold text-base sm:text-lg">Keranjang Edukanca</h3>
+        <span id="drawerCartCount" class="bg-emerald-400 text-[#0D2B45] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="text-white/90 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Cart Body (Scrollable) -->
+    <div id="cartBodyContainer" class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Cart items & checkout form rendered dynamically -->
+    </div>
+
+    <!-- Cart Footer (Checkout Action) -->
+    <div id="cartFooterContainer" class="border-t border-slate-200 bg-slate-50 p-4 shrink-0 space-y-3">
+      <!-- Summary & button rendered dynamically -->
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MODAL 4: KONFIRMASI CHECKOUT BERHASIL
+  ============================================================ -->
+  <div id="checkoutSuccessModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <div id="receiptLogoContainer" class="w-10 h-10 flex items-center justify-center"></div>
+        <div class="text-left leading-none">
+          <span class="text-lg font-extrabold text-[#0D2B45] block">edukanca</span>
+          <span class="text-[9px] font-bold uppercase tracking-wider text-[#009688]">Bahan Kimia & Laboratorium</span>
+        </div>
+      </div>
+      <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-[#0D2B45] mb-1">Pesanan Berhasil Dibuat!</h3>
+      <p class="text-xs text-slate-500 mb-3">Data pesanan Anda telah tersimpan permanen di sistem Edukanca.</p>
+      <div id="checkoutReceiptSummary" class="bg-slate-50 rounded-xl p-3.5 text-left text-xs space-y-1.5 border border-slate-200 mb-4">
+        <!-- Receipt details injected -->
+      </div>
+      <a id="receiptConfirmWaBtn" href="https://wa.me/6285885463681" target="_blank" rel="noopener noreferrer" class="w-full mb-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+        <i class="fa-brands fa-whatsapp text-base"></i> Konfirmasi Pesanan ke WA Admin
+      </a>
+      <div class="flex gap-2">
+        <button onclick="closeModal('checkoutSuccessModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
+          Lanjut Belanja
+        </button>
+        <button id="receiptTrackOrderBtn" onclick="closeModal('checkoutSuccessModal'); openOrderTrackingModal();" class="flex-1 bg-[#0D2B45] hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
+          Lacak Status
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 5: LACAK PESANAN PEMBELI (REAL-TIME ORDER TRACKING)
+  ============================================================ -->
+  <div id="orderTrackingModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in relative max-h-[90vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#0D2B45] to-[#00897B] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-truck-fast text-xl text-emerald-300"></i>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg leading-tight">Lacak Progres Pengiriman Edukanca</h3>
+            <p class="text-[11px] text-teal-100">Pantau status pengemasan, nomor resi & kurir secara real-time</p>
+          </div>
+        </div>
+        <button onclick="closeModal('orderTrackingModal')" class="text-white/90 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto">
+        <form onsubmit="handleTrackOrderSearch(event)" class="flex flex-col sm:flex-row gap-2">
+          <input 
+            type="text" 
+            id="trackingQueryInput" 
+            placeholder="Masukkan No. Pesanan (misal: EDU-123456) atau No. HP/WA..." 
+            class="flex-1 px-3.5 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#009688]"
+          />
+          <button type="submit" class="bg-[#009688] hover:bg-[#00796B] text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shrink-0">
+            <i class="fa-solid fa-magnifying-glass"></i> Cek Status
+          </button>
+        </form>
+
+        <div id="orderTrackingResultContainer" class="space-y-4">
+          <!-- Tracking results injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS, STORE PROFILE & INITIAL CHEMICAL DATA
+    // =========================================================================
+    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'edukanca-chem-store';
+    const DEFAULT_STORE_PROFILE = {
+      name: 'Edukanca - Bahan Kimia & Laboratorium',
+      origin: 'Kab. Tangerang - Pasar Kemis',
+      phone: '085885463681',
+      address: 'Cluster Sukamantri Residence Blok D No 11 RT 002 RW 019 Desa/Kel. Sukamantri Sukamantri Kec. Pasar Kemis, Kabupaten Tangerang, Banten',
+      customLogo: ''
+    };
+
+    const CATEGORIES = [
+      { name: 'Semua', icon: 'fa-border-all' },
+      { name: 'Asam & Basa', icon: 'fa-flask-vial' },
+      { name: 'Pelarut (Solvent)', icon: 'fa-bottle-droplet' },
+      { name: 'Bahan Kimia Industri & Sabun', icon: 'fa-soap' },
+      { name: 'Reagen Laboratorium', icon: 'fa-vials' },
+      { name: 'Alat Lab & APD', icon: 'fa-mask-ventilator' }
+    ];
+
+    const HAZARD_FILTERS = [
+      { value: 'Semua', label: 'Semua Sifat', icon: 'fa-filter' },
+      { value: 'Aman / Non-B3', label: 'Aman / Non-B3', icon: 'fa-shield-check' },
+      { value: 'Korosif', label: 'Korosif', icon: 'fa-flask-vial' },
+      { value: 'Mudah Terbakar', label: 'Mudah Terbakar', icon: 'fa-fire-flame-curved' },
+      { value: 'Oksidator', label: 'Oksidator', icon: 'fa-burst' },
+      { value: 'Cairan', label: 'Cairan', icon: 'fa-droplet' },
+      { value: 'Serbuk / Padat', label: 'Serbuk', icon: 'fa-cubes-stacked' }
+    ];
+
+    const DEFAULT_SHIPPING_OPTIONS = [
+      { id: 'instan', name: 'Kurir Instan / Same Day (Lalamove / GoSend / Grab)', eta: 'Tiba Hari Ini (Jabodetabek)', cost: 25000, enabled: true },
+      { id: 'kargo', name: 'Kargo Darat / Trucking (JTR / Indah / Dakota)', eta: '2 - 4 Hari Kerja (Aman Cairan)', cost: 35000, enabled: true },
+      { id: 'reguler', name: 'Reguler Darat (J&T / JNE / SiCepat)', eta: '2 - 3 Hari Kerja (Padat / Non-B3)', cost: 15000, enabled: true },
+      { id: 'pickup', name: 'Ambil Sendiri di Gudang Edukanca (Self Pickup)', eta: 'Siap Diambil (Sukamantri, Pasar Kemis)', cost: 0, enabled: true }
+    ];
+
+    const DEFAULT_PAYMENT_OPTIONS = [
+      { id: 'QRIS', name: 'QRIS Instan (GoPay, OVO, DANA, ShopeePay, M-Banking)', fee: 0, enabled: true },
+      { id: 'TRANSFER', name: 'Transfer Bank / Virtual Account (Mandiri, BCA, BRI, BNI)', fee: 0, enabled: true },
+      { id: 'COD', name: 'COD (Bayar di Tempat saat Kurir Tiba)', fee: 5000, enabled: true }
+    ];
+
+    const BANK_ACCOUNTS = {
+      MANDIRI: { name: 'Bank Mandiri', acc: '155-00-1122334-5', holder: 'EDUKANCA KIMIA INDONESIA' },
+      BCA: { name: 'Bank BCA', acc: '712-5588990', holder: 'EDUKANCA KIMIA INDONESIA' },
+      BRI: { name: 'Bank BRI', acc: '0382-01-009988-30-1', holder: 'EDUKANCA KIMIA INDONESIA' },
+      BNI: { name: 'Bank BNI', acc: '0889911223', holder: 'EDUKANCA KIMIA INDONESIA' },
+      SEABANK: { name: 'SeaBank', acc: '9018-8822-1100', holder: 'EDUKANCA KIMIA INDONESIA' },
+      BANTEN: { name: 'Bank Banten', acc: '0102-005588-9', holder: 'EDUKANCA KIMIA INDONESIA' }
+    };
+
+    const DEFAULT_PRODUCTS = [
+      // ==================== 1. ASAM & BASA (5 PRODUK) ====================
+      {
+        id: 'chem-101',
+        name: 'Asam Klorida (HCl) 32% Teknis - 1 Liter',
+        category: 'Asam & Basa',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Jerigen Segel)',
+        hazard: 'Korosif',
+        price: 24500,
+        stock: 65,
+        sold: 520,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80',
+        description: 'Asam Klorida (Hydrochloric Acid / HCl) konsentrasi 32% kualitas teknis. Efektif untuk pembersih kerak semen/keramik, pengolahan air (water treatment), penetral pH basa, dan industri logam.\n\nPenyimpanan: Simpan di tempat sejuk, berventilasi baik, dan jauhkan dari bahan basa maupun logam.'
+      },
+      {
+        id: 'chem-102',
+        name: 'Natrium Hidroksida (NaOH) Caustic Soda Flake 98% - 1 Kg',
+        category: 'Asam & Basa',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Kg (Plastik Tebal Sealed)',
+        hazard: 'Korosif',
+        price: 28000,
+        stock: 80,
+        sold: 740,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80',
+        description: 'Soda Api / Caustic Soda bentuk serpihan (flake) kemurnian 98%. Bahan utama pembuatan sabun padat (saponifikasi), pelancar saluran mampet, serta pengatur pH naik pada kolam dan IPAL.'
+      },
+      {
+        id: 'chem-103',
+        name: 'Asam Sulfat (H2SO4) 98% Teknis Pekat - 1 Liter',
+        category: 'Asam & Basa',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Botol HDPE Tebal)',
+        hazard: 'Korosif',
+        price: 42000,
+        stock: 40,
+        sold: 315,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=600&q=80',
+        description: 'Asam Sulfat pekat kadar 98% untuk aplikasi industri kimia, pengatur keasaman air limbah, proses elektroplating, dan pembuatan pupuk/deterjen.\n\nPerhatian: Selalu tuangkan asam ke dalam air secara perlahan dan gunakan APD lengkap.'
+      },
+      {
+        id: 'chem-104',
+        name: 'Asam Asetat Glasial (CH3COOH) 99.8% - 1 Liter',
+        category: 'Asam & Basa',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Botol Segel)',
+        hazard: 'Korosif',
+        price: 38000,
+        stock: 45,
+        sold: 280,
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80',
+        description: 'Acetic Acid Glacial (Cuka Biang Murni) konsentrasi 99.8%. Digunakan dalam industri tekstil, penyamakan kulit, koagulan lateks karet, serta bahan baku sintesis kimia.'
+      },
+      {
+        id: 'chem-105',
+        name: 'Kalium Hidroksida (KOH) Flake 90% Teknis - 1 Kg',
+        category: 'Asam & Basa',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Kg (Plastik Tebal Sealed)',
+        hazard: 'Korosif',
+        price: 45000,
+        stock: 50,
+        sold: 360,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=600&q=80',
+        description: 'Potassium Hydroxide (KOH) serpihan kemurnian 90%. Sangat populer untuk pembuatan sabun cair alami (liquid castile soap), sabun cuci tangan, elektrolit baterai alkaline, dan pupuk cair.'
+      },
+
+      // ==================== 2. PELARUT / SOLVENT (5 PRODUK) ====================
+      {
+        id: 'chem-201',
+        name: 'Etanol (Alcohol) 96% Teknis - 1 Liter',
+        category: 'Pelarut (Solvent)',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Botol HDPE)',
+        hazard: 'Mudah Terbakar',
+        price: 32000,
+        stock: 95,
+        sold: 980,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80',
+        description: 'Etanol / Ethyl Alcohol kadar 96% jernih dan cepat menguap. Cocok sebagai pelarut bibit parfum, bahan disinfektan permukaan, pembersih alat, dan ekstraksi industri.\n\nPerhatian: Mudah terbakar, jauhkan dari percikan api.'
+      },
+      {
+        id: 'chem-202',
+        name: 'Isopropyl Alcohol (IPA) 99.9% Murni - 1 Liter',
+        category: 'Pelarut (Solvent)',
+        grade: 'Pro Analis (PA)',
+        packaging: '1 Liter (Botol Segel)',
+        hazard: 'Mudah Terbakar',
+        price: 45000,
+        stock: 60,
+        sold: 510,
+        rating: 5.0,
+        image: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=600&q=80',
+        description: 'Isopropanol / IPA kemurnian tinggi 99.9% bebas residu air. Ideal untuk membersihkan komponen PCB elektronik, lensa optik, head printer, cetakan resin 3D, dan pelarut laboratorium.'
+      },
+      {
+        id: 'chem-203',
+        name: 'Aseton (Acetone) 99.5% Teknis - 1 Liter',
+        category: 'Pelarut (Solvent)',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Jerigen Segel)',
+        hazard: 'Mudah Terbakar',
+        price: 41000,
+        stock: 52,
+        sold: 425,
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80',
+        description: 'Aseton murni 99.5% dengan daya larut kuat dan penguapan cepat. Efektif untuk melarutkan resin fiberglass, membersihkan peralatan cat/tinta, penghapus lem super, serta pembersih alat gelas lab.'
+      },
+      {
+        id: 'chem-204',
+        name: 'Methanol (Metil Alkohol) 99.8% Teknis - 1 Liter',
+        category: 'Pelarut (Solvent)',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Jerigen Segel)',
+        hazard: 'Mudah Terbakar',
+        price: 27500,
+        stock: 85,
+        sold: 670,
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=600&q=80',
+        description: 'Methanol industri 99.8% jernih. Digunakan sebagai pelarut tinta, campuran parfum laundry, bahan baku biodiesel, dan bahan bakar spiritus kompor laboratorium.\n\nPerhatian: Hanya untuk penggunaan industri/luar (beracun jika tertelan).'
+      },
+      {
+        id: 'chem-205',
+        name: 'Toluene / Toluena Teknis Murni - 1 Liter',
+        category: 'Pelarut (Solvent)',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Liter (Jerigen/Botol Segel)',
+        hazard: 'Mudah Terbakar',
+        price: 39000,
+        stock: 38,
+        sold: 230,
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80',
+        description: 'Pelarut aromatik Toluene (Methylbenzene) murni untuk industri cat, pengencer tinta sablon/printing, pelarut lem karet, serta sintesis kimia organik.'
+      },
+
+      // ==================== 3. KIMIA INDUSTRI & SABUN (6 PRODUK) ====================
+      {
+        id: 'chem-301',
+        name: 'Texapon N70 (SLES 70%) Bahan Sabun Cair - 1 Kg',
+        category: 'Bahan Kimia Industri & Sabun',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Kg (Toples / Plastik Segel)',
+        hazard: 'Cairan',
+        price: 34000,
+        stock: 110,
+        sold: 1320,
+        rating: 5.0,
+        image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=80',
+        description: 'Sodium Laureth Sulfate (SLES) 70% berbentuk gel bening kental. Surfaktan utama penghasil busa melimpah untuk formulasi sabun cuci piring, deterjen cair, sampo, dan sabun cuci motor.'
+      },
+      {
+        id: 'chem-302',
+        name: 'Citric Acid (Asam Sitrat) Monohydrate Food Grade - 1 Kg',
+        category: 'Bahan Kimia Industri & Sabun',
+        grade: 'Food Grade',
+        packaging: '1 Kg (Standing Pouch / Plastik)',
+        hazard: 'Serbuk / Padat',
+        price: 29000,
+        stock: 90,
+        sold: 690,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=600&q=80',
+        description: 'Asam sitrat (sitrun) kristal putih kualitas Food Grade. Berfungsi sebagai pengatur keasaman makanan/minuman, bahan bath bomb, pencerah pakaian, serta pembersih kerak kapur pada mesin.'
+      },
+      {
+        id: 'chem-303',
+        name: 'Sodium Bicarbonate (Soda Kue / Baking Soda) Teknis - 1 Kg',
+        category: 'Bahan Kimia Industri & Sabun',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Kg (Plastik Segel)',
+        hazard: 'Serbuk / Padat',
+        price: 18500,
+        stock: 100,
+        sold: 540,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80',
+        description: 'Natrium Bikarbonat (NaHCO3) serbuk halus putih. Digunakan sebagai penyangga pH (buffer) kolam renang dan tambak, bahan pembersih serbaguna penghilang bau, dan campuran deterjen bubuk.'
+      },
+      {
+        id: 'chem-304',
+        name: 'Gliserin (Glycerin) USP Grade 99.7% - 1 Liter',
+        category: 'Bahan Kimia Industri & Sabun',
+        grade: 'USP / Pharmaceutical',
+        packaging: '1 Liter (Botol HDPE)',
+        hazard: 'Cairan',
+        price: 36000,
+        stock: 65,
+        sold: 480,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=80',
+        description: 'Vegetable Glycerin USP Grade kemurnian 99.7% jernih dan kental. Berfungsi sebagai humektan/pelembap kulit pada formula sabun cuci tangan, hand sanitizer, kosmetik, dan pengkilap ban.'
+      },
+      {
+        id: 'chem-305',
+        name: 'Hidrogen Peroksida (H2O2) 50% Teknis - 1 Kg',
+        category: 'Bahan Kimia Industri & Sabun',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Kg (Jerigen Vented Cap)',
+        hazard: 'Oksidator',
+        price: 31000,
+        stock: 48,
+        sold: 390,
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80',
+        description: 'Hydrogen Peroxide kadar 50% oksidator kuat untuk pemutih tekstil/kertas, penghilang noda membandel pada laundry, disinfektan industri, dan pengolahan air limbah.\n\nPenyimpanan: Simpan di tempat teduh dengan tutup berventilasi.'
+      },
+      {
+        id: 'chem-306',
+        name: 'Kaporit TCCA 90% Tablet / Granular Penjernih Air - 1 Kg',
+        category: 'Bahan Kimia Industri & Sabun',
+        grade: 'Teknis (Technical)',
+        packaging: '1 Kg (Toples / Plastik)',
+        hazard: 'Oksidator',
+        price: 44000,
+        stock: 72,
+        sold: 615,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=600&q=80',
+        description: 'Trichloroisocyanuric Acid (TCCA) kadar klorin aktif 90% tersedia dalam varian Tablet & Granular. Sangat efektif membunuh bakteri/lumut dan menjernihkan air kolam renang maupun tandon.'
+      },
+
+      // ==================== 4. REAGEN LABORATORIUM (4 PRODUK) ====================
+      {
+        id: 'chem-401',
+        name: 'Aquades / Aquadest Air Suling Murni (TDS 0 ppm) - 5 Liter',
+        category: 'Reagen Laboratorium',
+        grade: 'Pro Analis (PA)',
+        packaging: '5 Liter (Jerigen Segel)',
+        hazard: 'Aman / Non-B3',
+        price: 22000,
+        stock: 120,
+        sold: 910,
+        rating: 5.0,
+        image: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=600&q=80',
+        description: 'Air suling murni hasil distilasi bebas mineral dan ion (TDS 0 ppm, konduktivitas < 1 µS/cm). Digunakan untuk pelarut reagen kimia, bilas alat lab, air aki murni, dan pendingin radiator/laser.'
+      },
+      {
+        id: 'chem-402',
+        name: 'Indikator Phenolphthalein (PP) 1% Larutan Titrasi - 100 mL',
+        category: 'Reagen Laboratorium',
+        grade: 'Pro Analis (PA)',
+        packaging: '100 mL (Botol Tetes)',
+        hazard: 'Mudah Terbakar',
+        price: 35000,
+        stock: 35,
+        sold: 245,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80',
+        description: 'Larutan indikator titrasi asam-basa siap pakai (berubah warna menjadi merah muda keunguan pada trayek pH 8.2 – 10.0). Akurat untuk praktikum kimia sekolah, universitas, dan lab QC industri.'
+      },
+      {
+        id: 'chem-403',
+        name: 'Larutan Buffer pH 4.01, 7.00 & 10.01 Set Kalibrasi pH Meter - 3x100 mL',
+        category: 'Reagen Laboratorium',
+        grade: 'Pro Analis (PA)',
+        packaging: 'Set 3 Botol (3 x 100 mL)',
+        hazard: 'Aman / Non-B3',
+        price: 68000,
+        stock: 30,
+        sold: 290,
+        rating: 5.0,
+        image: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=600&q=80',
+        description: 'Paket lengkap 3 titik kalibrasi pH meter digital (pH 4.01 Asam, pH 7.00 Netral, pH 10.01 Basa) akurasi ±0.01 pH pada 25°C. Praktis siap pakai tanpa perlu melarutkan bubuk.'
+      },
+      {
+        id: 'chem-404',
+        name: 'Kalium Permanganat (KMnO4) Kristal Pro Analis - 100 Gram',
+        category: 'Reagen Laboratorium',
+        grade: 'Pro Analis (PA)',
+        packaging: '100 Gram (Botol Amber Gelap)',
+        hazard: 'Oksidator',
+        price: 52000,
+        stock: 28,
+        sold: 175,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80',
+        description: 'Potassium Permanganate (PK / KMnO4) kristal ungu tua kemurnian tinggi. Digunakan untuk titrasi permanganometri di laboratorium, oksidasi zat besi/mangan pada filter air, dan sterilisasi.'
+      },
+
+      // ==================== 5. ALAT LAB & APD (4 PRODUK) ====================
+      {
+        id: 'chem-501',
+        name: 'Sarung Tangan Nitril Chemical Resistant (Isi 100 Pcs / Box)',
+        category: 'Alat Lab & APD',
+        grade: 'Standar Lab / APD',
+        packaging: '1 Box (Isi 100 Pcs)',
+        hazard: 'Aman / Non-B3',
+        price: 65000,
+        stock: 55,
+        sold: 460,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1584483766114-2cea6facdf57?auto=format&fit=crop&w=600&q=80',
+        description: 'Sarung tangan Nitrile powder-free tebal dengan ketahanan tinggi terhadap percikan pelarut, asam ringan, basa, oli, dan reagen kimia. Elastis, nyaman dipakai, dan tidak mudah sobek.'
+      },
+      {
+        id: 'chem-502',
+        name: 'Gelas Beaker Kaca Borosilicate 3.3 Tahan Panas - 500 mL',
+        category: 'Alat Lab & APD',
+        grade: 'Standar Lab / APD',
+        packaging: '1 Pcs (500 mL)',
+        hazard: 'Aman / Non-B3',
+        price: 48000,
+        stock: 42,
+        sold: 310,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=600&q=80',
+        description: 'Beaker glass berbahan kaca Borosilicate 3.3 berkualitas laboratorium, tahan pemanasan langsung di atas hotplate/api bunsen serta tahan korosi bahan kimia.'
+      },
+      {
+        id: 'chem-503',
+        name: 'Labu Erlenmeyer Kaca Borosilicate Skala Akurat - 250 mL',
+        category: 'Alat Lab & APD',
+        grade: 'Standar Lab / APD',
+        packaging: '1 Pcs (250 mL)',
+        hazard: 'Aman / Non-B3',
+        price: 44000,
+        stock: 38,
+        sold: 275,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80',
+        description: 'Erlenmeyer Flask leher sempit kaca Borosilicate 3.3 kapasitas 250 mL. Desain kerucut memudahkan pengocokan larutan saat proses titrasi dan pencampuran reagen tanpa tumpah.'
+      },
+      {
+        id: 'chem-504',
+        name: 'Kertas Lakmus Merah & Biru + pH Universal Indicator Strip (100 Strip)',
+        category: 'Alat Lab & APD',
+        grade: 'Standar Lab / APD',
+        packaging: '1 Pak (100 Strip + Lakmus)',
+        hazard: 'Aman / Non-B3',
+        price: 26000,
+        stock: 85,
+        sold: 620,
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=600&q=80',
+        description: 'Paket uji derajat keasaman lengkap berisi kertas pH Universal 0–14 (100 strip dengan bagan warna akurat) ditambah kertas lakmus merah dan biru untuk pengujian cepat larutan kimia.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      products: [],
+      cart: [],
+      orders: [],
+      shippingOptions: [],
+      paymentOptions: [],
+      storeProfile: { ...DEFAULT_STORE_PROFILE },
+      isAdminLoggedIn: false,
+      currentMode: 'buyer', // 'buyer' | 'admin'
+      selectedCategory: 'Semua',
+      selectedHazard: 'Semua',
+      searchQuery: '',
+      uploadedImageBase64: '',
+      imageInputMode: 'file', // 'file' | 'url'
+      selectedShippingId: 'instan',
+      selectedPaymentId: 'QRIS',
+      selectedBankCode: 'MANDIRI',
+      cloudReady: false,
+      currentUser: null
+    };
+
+    let db = null;
+    let auth = null;
+
+    // =========================================================================
+    // 3. INITIALIZATION & PERMANENT CLOUD FIRESTORE STORAGE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Render initial state immediately while connecting to cloud database
+      state.products = [...DEFAULT_PRODUCTS];
+      state.shippingOptions = [...DEFAULT_SHIPPING_OPTIONS];
+      state.paymentOptions = [...DEFAULT_PAYMENT_OPTIONS];
+
+      renderStoreBrandUI();
+      renderCategoryButtons();
+      renderHazardButtons();
+      renderProductGrid();
+      updateCartBadge();
+      updateAdminAuthUI();
+
+      await initPermanentCloudDatabase();
+    });
+
+    function updateCloudSyncIndicator(status, labelText) {
+      const dot = document.getElementById('cloudSyncDot');
+      const text = document.getElementById('cloudSyncText');
+      const adminPill = document.getElementById('adminCloudStatusPill');
+      if (text) text.textContent = labelText;
+
+      if (dot) {
+        dot.className = 'w-2 h-2 rounded-full ' + (
+          status === 'connected' ? 'bg-emerald-400' :
+          status === 'syncing' ? 'bg-sky-400 animate-ping' :
+          'bg-amber-400'
+        );
+      }
+
+      if (adminPill) {
+        if (status === 'connected') {
+          adminPill.className = 'bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1.5';
+          adminPill.innerHTML = `<i class="fa-solid fa-cloud-check text-[#009688]"></i> ${labelText}`;
+        } else if (status === 'syncing') {
+          adminPill.className = 'bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1.5';
+          adminPill.innerHTML = `<i class="fa-solid fa-rotate fa-spin text-sky-600"></i> ${labelText}`;
+        } else {
+          adminPill.className = 'bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md inline-flex items-center gap-1.5';
+          adminPill.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-600"></i> ${labelText}`;
+        }
+      }
+    }
+
+    async function initPermanentCloudDatabase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateCloudSyncIndicator('offline', 'Mode Sesi Aktif');
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          state.currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          state.currentUser = cred.user;
+        }
+
+        if (!state.currentUser) return;
+        state.cloudReady = true;
+
+        // Seed initial default data only if cloud store config does not exist yet
+        const configDocRef = doc(db, 'artifacts', APP_ID, 'public', 'data', 'store_config', 'main');
+        const configSnap = await getDoc(configDocRef);
+        if (!configSnap.exists()) {
+          await setDoc(configDocRef, {
+            storeProfile: DEFAULT_STORE_PROFILE,
+            shippingOptions: DEFAULT_SHIPPING_OPTIONS,
+            paymentOptions: DEFAULT_PAYMENT_OPTIONS,
+            initializedAt: new Date().toISOString()
+          });
+          for (const prod of DEFAULT_PRODUCTS) {
+            await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', prod.id), prod);
+          }
+        }
+
+        attachCloudRealtimeListeners();
+        updateCloudSyncIndicator('connected', 'Cloud Publik Sinkron');
+      } catch (err) {
+        console.error('Gagal menghubungkan database permanen:', err);
+        updateCloudSyncIndicator('offline', 'Gagal Sinkron Cloud');
+      }
+    }
+
+    function attachCloudRealtimeListeners() {
+      if (!db || !state.currentUser) return;
+
+      // 1. Real-time Products Collection
+      const productsColRef = collection(db, 'artifacts', APP_ID, 'public', 'data', 'products');
+      onSnapshot(productsColRef, (snapshot) => {
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          list.push(docSnap.data());
+        });
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.products = list;
+
+        renderCategoryButtons();
+        renderHazardButtons();
+        renderProductGrid();
+        if (state.currentMode === 'admin') {
+          refreshAdminDashboard();
+        }
+      }, (error) => {
+        console.error('Error listener produk:', error);
+      });
+
+      // 2. Real-time Store Profile, Shipping & Payment Config
+      const configDocRef = doc(db, 'artifacts', APP_ID, 'public', 'data', 'store_config', 'main');
+      onSnapshot(configDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (data.storeProfile) {
+            state.storeProfile = { ...DEFAULT_STORE_PROFILE, ...data.storeProfile };
+          }
+          if (Array.isArray(data.shippingOptions)) {
+            state.shippingOptions = data.shippingOptions;
+          }
+          if (Array.isArray(data.paymentOptions)) {
+            state.paymentOptions = data.paymentOptions;
+          }
+          renderStoreBrandUI();
+          if (state.currentMode === 'admin') {
+            renderAdminSettings();
+          }
+        }
+      }, (error) => {
+        console.error('Error listener konfigurasi toko:', error);
+      });
+
+      // 3. Real-time Orders Collection
+      const ordersColRef = collection(db, 'artifacts', APP_ID, 'public', 'data', 'orders');
+      onSnapshot(ordersColRef, (snapshot) => {
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          list.push(docSnap.data());
+        });
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.orders = list;
+        if (state.currentMode === 'admin') {
+          refreshAdminDashboard();
+        }
+        const trackModal = document.getElementById('orderTrackingModal');
+        if (trackModal && !trackModal.classList.contains('hidden')) {
+          renderOrderTrackingResults(document.getElementById('trackingQueryInput')?.value || '');
+        }
+      }, (error) => {
+        console.error('Error listener pesanan:', error);
+      });
+    }
+
+    async function persistProductToCloud(productObj) {
+      if (!db || !state.currentUser) return;
+      updateCloudSyncIndicator('syncing', 'Menyimpan ke Cloud...');
+      try {
+        await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', productObj.id), productObj);
+        updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+      } catch (err) {
+        console.error('Gagal menyimpan produk ke cloud:', err);
+        updateCloudSyncIndicator('offline', 'Gagal Simpan Cloud');
+        showToast('Gagal menyimpan data produk ke server.', 'error');
+      }
+    }
+
+    async function removeProductFromCloud(productId) {
+      if (!db || !state.currentUser) return;
+      updateCloudSyncIndicator('syncing', 'Menghapus dari Cloud...');
+      try {
+        await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', productId));
+        updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+      } catch (err) {
+        console.error('Gagal menghapus produk dari cloud:', err);
+        updateCloudSyncIndicator('offline', 'Gagal Hapus Cloud');
+      }
+    }
+
+    async function persistOrderToCloud(orderObj) {
+      if (!db || !state.currentUser) return;
+      updateCloudSyncIndicator('syncing', 'Mencatat Pesanan...');
+      try {
+        await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'orders', orderObj.id), orderObj);
+        updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+      } catch (err) {
+        console.error('Gagal menyimpan pesanan ke cloud:', err);
+        updateCloudSyncIndicator('offline', 'Gagal Catat Pesanan');
+      }
+    }
+
+    async function persistStoreConfigToCloud() {
+      if (!db || !state.currentUser) return;
+      updateCloudSyncIndicator('syncing', 'Menyimpan Pengaturan...');
+      try {
+        await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'store_config', 'main'), {
+          storeProfile: state.storeProfile,
+          shippingOptions: state.shippingOptions,
+          paymentOptions: state.paymentOptions,
+          updatedAt: new Date().toISOString()
+        });
+        updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+      } catch (err) {
+        console.error('Gagal menyimpan pengaturan ke cloud:', err);
+        updateCloudSyncIndicator('offline', 'Gagal Simpan Pengaturan');
+      }
+    }
+
+    function saveCart() {
+      updateCartBadge();
+    }
+
+    function formatRupiah(amount) {
+      return 'Rp' + Number(amount || 0).toLocaleString('id-ID');
+    }
+
+    function getWhatsAppDigits(rawPhone) {
+      let digits = String(rawPhone || '085885463681').replace(/\D/g, '');
+      if (!digits) return '6285885463681';
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (!digits.startsWith('62')) {
+        digits = '62' + digits;
+      }
+      return digits;
+    }
+
+    function buildWhatsAppUrl(messageText = '') {
+      const waDigits = getWhatsAppDigits(state.storeProfile.phone);
+      const base = `https://wa.me/${waDigits}`;
+      return messageText ? `${base}?text=${encodeURIComponent(messageText)}` : base;
+    }
+
+    function getEdukancaLogoHTML() {
+      if (state.storeProfile.customLogo) {
+        return `<img src="${state.storeProfile.customLogo}" alt="Logo Edukanca" class="w-full h-full object-contain rounded-lg" />`;
+      }
+      return `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="36" rx="24" ry="11" transform="rotate(-24 32 36)" stroke="#009688" stroke-width="2.5"/>
+          <ellipse cx="32" cy="36" rx="24" ry="11" transform="rotate(24 32 36)" stroke="#0D2B45" stroke-width="2.5"/>
+          <path d="M27 14H37M29 14V23L20 45C19.2 47 20.6 49 22.8 49H41.2C43.4 49 44.8 47 44 45L35 23V14" stroke="#0D2B45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+          <path d="M22.5 40L21 44.5C20.5 46 21.6 47.5 23.2 47.5H40.8C42.4 47.5 43.5 46 43 44.5L41.5 40C36 42 29 37 22.5 40Z" fill="#10B981"/>
+          <circle cx="13" cy="27" r="3" fill="#009688"/>
+          <circle cx="51" cy="28" r="3" fill="#10B981"/>
+          <circle cx="36" cy="9" r="3" fill="#009688"/>
+          <circle cx="44" cy="12" r="2.5" fill="#0D2B45"/>
+          <line x1="36" y1="9" x2="44" y2="12" stroke="#009688" stroke-width="2"/>
+        </svg>
+      `;
+    }
+
+    function renderStoreBrandUI() {
+      const logoHTML = getEdukancaLogoHTML();
+      ['headerLogoContainer', 'footerLogoContainer', 'loginModalLogoContainer', 'receiptLogoContainer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoHTML;
+      });
+
+      const phoneDisplay = state.storeProfile.phone || '085885463681';
+      ['headerStorePhoneText', 'bannerStorePhoneText', 'footerStorePhoneText', 'floatingStorePhoneText'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = phoneDisplay;
+      });
+
+      const headerWaLink = document.getElementById('headerWaLink');
+      if (headerWaLink) headerWaLink.href = buildWhatsAppUrl('Halo Admin Edukanca, saya ingin bertanya tentang produk bahan kimia.');
+
+      const bannerWaLink = document.getElementById('bannerWaLink');
+      if (bannerWaLink) bannerWaLink.href = buildWhatsAppUrl('Halo Admin Edukanca, saya ingin konsultasi stok bahan kimia.');
+
+      const footerWaLink = document.getElementById('footerWaLink');
+      if (footerWaLink) footerWaLink.href = buildWhatsAppUrl('Halo Admin Edukanca, saya ingin menghubungi toko.');
+
+      const floatingWaBtn = document.getElementById('floatingWaBtn');
+      if (floatingWaBtn) floatingWaBtn.href = buildWhatsAppUrl('Halo Admin Edukanca, saya ingin bertanya seputar produk kimia & laboratorium.');
+
+      const originEl = document.getElementById('headerStoreOriginText');
+      if (originEl) originEl.textContent = `Dikirim dari ${state.storeProfile.origin}`;
+
+      const bannerAddrEl = document.getElementById('storeBannerAddressText');
+      if (bannerAddrEl) bannerAddrEl.textContent = state.storeProfile.address;
+
+      const footerAddrEl = document.getElementById('footerStoreAddressText');
+      if (footerAddrEl) footerAddrEl.textContent = state.storeProfile.address;
+    }
+
+    function getHazardBadgeStyle(hazard) {
+      switch (hazard) {
+        case 'Korosif':
+          return 'bg-red-100 text-red-700 border-red-200';
+        case 'Mudah Terbakar':
+          return 'bg-amber-100 text-amber-800 border-amber-200';
+        case 'Oksidator':
+          return 'bg-orange-100 text-orange-800 border-orange-200';
+        case 'Cairan':
+          return 'bg-sky-100 text-sky-700 border-sky-200';
+        case 'Serbuk / Padat':
+          return 'bg-purple-100 text-purple-700 border-purple-200';
+        default:
+          return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+      }
+    }
+
+    // =========================================================================
+    // 4. MODE SWITCHING & ADMIN AUTHENTICATION
+    // =========================================================================
+    function switchMode(mode) {
+      state.currentMode = mode;
+      const buyerView = document.getElementById('buyerView');
+      const adminView = document.getElementById('adminView');
+      const searchWrapper = document.getElementById('buyerSearchWrapper');
+      const tabBtnBuyer = document.getElementById('tabBtnBuyer');
+      const tabBtnAdmin = document.getElementById('tabBtnAdmin');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+
+      if (mode === 'buyer') {
+        buyerView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        searchWrapper.classList.remove('invisible');
+        headerSubtitle.textContent = 'Bahan Kimia & Laboratorium';
+
+        tabBtnBuyer.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-white text-[#0D2B45] shadow-sm transition flex items-center gap-1.5';
+        tabBtnAdmin.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition flex items-center gap-1.5';
+
+        renderCategoryButtons();
+        renderHazardButtons();
+        renderProductGrid();
+      } else if (mode === 'admin') {
+        buyerView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        searchWrapper.classList.add('invisible');
+        headerSubtitle.textContent = 'Seller Centre (Admin)';
+
+        tabBtnAdmin.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-white text-[#0D2B45] shadow-sm transition flex items-center gap-1.5';
+        tabBtnBuyer.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition flex items-center gap-1.5';
+
+        refreshAdminDashboard();
+      }
+    }
+
+    function handleAdminAccess() {
+      if (state.isAdminLoggedIn) {
+        switchMode('admin');
+      } else {
+        document.getElementById('adminLoginError').classList.add('hidden');
+        const passInput = document.getElementById('adminPasswordInput');
+        const eyeIcon = document.getElementById('adminPasswordEyeIcon');
+        if (passInput) passInput.type = 'password';
+        if (eyeIcon) eyeIcon.className = 'fa-solid fa-eye text-sm';
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+      }
+    }
+
+    function toggleAdminPasswordVisibility() {
+      const passInput = document.getElementById('adminPasswordInput');
+      const eyeIcon = document.getElementById('adminPasswordEyeIcon');
+      if (!passInput || !eyeIcon) return;
+
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        eyeIcon.className = 'fa-solid fa-eye-slash text-sm text-[#009688]';
+      } else {
+        passInput.type = 'password';
+        eyeIcon.className = 'fa-solid fa-eye text-sm';
+      }
+    }
+
+    function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('adminUsernameInput').value.trim();
+      const password = document.getElementById('adminPasswordInput').value.trim();
+      const errorEl = document.getElementById('adminLoginError');
+
+      if (username === 'edukanca' && password === 'Endu123') {
+        state.isAdminLoggedIn = true;
+        document.getElementById('adminUsernameInput').value = '';
+        document.getElementById('adminPasswordInput').value = '';
+        closeModal('adminLoginModal');
+        updateAdminAuthUI();
+        switchMode('admin');
+        showToast('Berhasil masuk ke Edukanca Seller Centre!', 'success');
+      } else {
+        errorEl.textContent = 'Username atau kata sandi tidak valid. Silakan coba lagi.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdminLoggedIn = false;
+      updateAdminAuthUI();
+      switchMode('buyer');
+      showToast('Anda telah keluar dari mode Admin.', 'info');
+    }
+
+    function updateAdminAuthUI() {
+      const badge = document.getElementById('adminStatusBadge');
+      if (badge) {
+        badge.classList.toggle('hidden', !state.isAdminLoggedIn);
+      }
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. BUYER STOREFRONT: CATEGORIES, SEARCH, & PRODUCT CATALOG
+    // =========================================================================
+    function updateActiveFilterSummaryLabel() {
+      const labelEl = document.getElementById('activeFilterLabel');
+      if (!labelEl) return;
+      const catText = state.selectedCategory === 'Semua' ? 'Semua Kategori' : state.selectedCategory;
+      const hazText = state.selectedHazard === 'Semua' ? '' : ` • Sifat: ${state.selectedHazard}`;
+      labelEl.textContent = catText + hazText;
+    }
+
+    function renderCategoryButtons() {
+      const container = document.getElementById('categoryFilterContainer');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat.name;
+        const count = cat.name === 'Semua'
+          ? state.products.length
+          : state.products.filter(p => p.category === cat.name).length;
+
+        return `
+          <button 
+            onclick="filterByCategory('${cat.name}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shrink-0 transition border ${
+              isActive 
+                ? 'bg-[#0D2B45] text-white border-[#0D2B45] shadow-sm' 
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#009688] hover:text-[#009688]'
+            }"
+          >
+            <i class="fa-solid ${cat.icon} ${isActive ? 'text-emerald-300' : 'text-[#009688]'}"></i>
+            <span>${cat.name}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
+              isActive ? 'bg-white/20 text-emerald-200' : 'bg-slate-200/80 text-slate-600'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHazardButtons() {
+      const container = document.getElementById('hazardFilterContainer');
+      if (!container) return;
+      container.innerHTML = HAZARD_FILTERS.map(haz => {
+        const isActive = state.selectedHazard === haz.value;
+        return `
+          <button 
+            onclick="filterByHazard('${haz.value}')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shrink-0 transition border ${
+              isActive 
+                ? 'bg-[#009688] text-white border-[#009688] shadow-2xs' 
+                : 'bg-white text-slate-600 border-slate-200 hover:border-[#009688] hover:text-[#009688]'
+            }"
+          >
+            <i class="fa-solid ${haz.icon} text-[10px]"></i>
+            <span>${haz.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(categoryName) {
+      state.selectedCategory = categoryName;
+      updateActiveFilterSummaryLabel();
+      renderCategoryButtons();
+      renderProductGrid();
+    }
+
+    function filterByHazard(hazardValue) {
+      state.selectedHazard = hazardValue;
+      updateActiveFilterSummaryLabel();
+      renderHazardButtons();
+      renderProductGrid();
+    }
+
+    function handleSearchInput() {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      state.searchQuery = input.value.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', !state.searchQuery);
+      renderProductGrid();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      state.searchQuery = '';
+      renderProductGrid();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'Semua';
+      state.selectedHazard = 'Semua';
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      updateActiveFilterSummaryLabel();
+      document.getElementById('sortSelect').value = 'newest';
+      renderCategoryButtons();
+      renderHazardButtons();
+      renderProductGrid();
+    }
+
+    function getFilteredProducts() {
+      let list = [...state.products];
+
+      if (state.selectedCategory !== 'Semua') {
+        list = list.filter(p => p.category === state.selectedCategory);
+      }
+
+      if (state.selectedHazard !== 'Semua') {
+        list = list.filter(p => p.hazard === state.selectedHazard);
+      }
+
+      if (state.searchQuery) {
+        list = list.filter(p => 
+          p.name.toLowerCase().includes(state.searchQuery) ||
+          p.category.toLowerCase().includes(state.searchQuery) ||
+          (p.grade && p.grade.toLowerCase().includes(state.searchQuery)) ||
+          (p.hazard && p.hazard.toLowerCase().includes(state.searchQuery)) ||
+          (p.description && p.description.toLowerCase().includes(state.searchQuery))
+        );
+      }
+
+      const sortVal = document.getElementById('sortSelect')?.value || 'newest';
+      if (sortVal === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'bestseller') {
+        list.sort((a, b) => (b.sold || 0) - (a.sold || 0));
+      }
+
+      return list;
+    }
+
+    function renderProductGrid() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const countBadge = document.getElementById('productCountBadge');
+      const filtered = getFilteredProducts();
+
+      countBadge.textContent = `${filtered.length} Bahan`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const outOfStock = product.stock <= 0;
+        const badgeStyle = getHazardBadgeStyle(product.hazard);
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 hover:border-[#009688] transition flex flex-col group">
+            <div onclick="openProductDetail('${product.id}')" class="relative aspect-square bg-slate-50 overflow-hidden cursor-pointer">
+              <img 
+                src="${product.image}" 
+                alt="${product.name}" 
+                onerror="this.src='https://placehold.co/400x400/F0FDFA/009688?text=Edukanca'"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300 ${outOfStock ? 'opacity-50 grayscale' : ''}"
+              />
+              <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeStyle} shadow-2xs">
+                ${product.hazard || 'Aman / Non-B3'}
+              </span>
+              <span class="absolute bottom-2 left-2 bg-[#0D2B45]/90 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-md">
+                ${product.grade || 'Teknis'}
+              </span>
+              ${outOfStock ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white font-extrabold text-xs uppercase tracking-wider">Stok Habis</span>' : ''}
+            </div>
+
+            <div class="p-3 flex-1 flex flex-col justify-between space-y-2.5">
+              <div onclick="openProductDetail('${product.id}')" class="cursor-pointer space-y-1">
+                <span class="text-[10px] font-semibold text-[#009688] block truncate">${product.category}</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 leading-snug group-hover:text-[#0D2B45]">
+                  ${product.name}
+                </h3>
+                <p class="text-[11px] text-slate-500 flex items-center gap-1">
+                  <i class="fa-solid fa-box-open text-slate-400"></i> ${product.packaging || '1 Kemasan'}
+                </p>
+              </div>
+
+              <div class="space-y-2 pt-1 border-t border-slate-50">
+                <div class="flex items-baseline justify-between gap-1">
+                  <span class="text-sm sm:text-base font-extrabold text-[#009688]">${formatRupiah(product.price)}</span>
+                  <span class="text-[10px] text-slate-400">${product.sold || 0} terjual</span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-500">
+                  <span><i class="fa-solid fa-location-dot text-[#009688] mr-1"></i>Pasar Kemis</span>
+                  <span class="font-semibold ${product.stock <= 5 ? 'text-red-600' : 'text-slate-600'}">Stok: ${product.stock}</span>
+                </div>
+                <button 
+                  onclick="addToCart('${product.id}')" 
+                  ${outOfStock ? 'disabled' : ''}
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                    outOfStock 
+                      ? 'bg-slate-200 text-slate-400 cursor-not-allowed' 
+                      : 'bg-[#0D2B45] hover:bg-[#009688] text-white shadow-2xs'
+                  }"
+                >
+                  <i class="fa-solid fa-cart-plus"></i>
+                  <span>${outOfStock ? 'Habis' : '+ Keranjang'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProductDetail(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const badgeStyle = getHazardBadgeStyle(product.hazard);
+      const outOfStock = product.stock <= 0;
+      const container = document.getElementById('productDetailContent');
+
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+            <img src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/500x500/F0FDFA/009688?text=Edukanca'" class="w-full h-full object-cover" />
+          </div>
+          <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-bold text-[#0D2B45]"><i class="fa-solid fa-warehouse text-[#009688] mr-1.5"></i>Dikirim dari Gudang Edukanca:</p>
+            <p class="text-slate-600 leading-relaxed">${state.storeProfile.address}</p>
+            <p class="text-[#00897B] font-bold pt-0.5"><i class="fa-brands fa-whatsapp mr-1"></i>WA Admin: ${state.storeProfile.phone}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-[#0D2B45] text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-md">${product.category}</span>
+              <span class="bg-teal-100 text-[#0D2B45] text-[11px] font-bold px-2.5 py-0.5 rounded-md">${product.grade || 'Teknis'}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${badgeStyle}">${product.hazard || 'Aman / Non-B3'}</span>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${product.name}</h2>
+
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+              <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>${product.rating || '4.9'}</span>
+              <span>|</span>
+              <span>Terjual <strong>${product.sold || 0}</strong></span>
+              <span>|</span>
+              <span>Stok Tersedia: <strong class="text-[#009688]">${product.stock}</strong></span>
+            </div>
+
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="text-xs text-slate-500">Harga Satuan (${product.packaging || 'Kemasan Standar'})</p>
+              <p class="text-2xl font-extrabold text-[#009688] mt-0.5">${formatRupiah(product.price)}</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Deskripsi & Petunjuk Penyimpanan</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white border border-slate-100 rounded-xl p-3">
+                ${product.description || 'Bahan kimia & reagen laboratorium berkualitas tinggi dari Edukanca.'}
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+            <a 
+              href="${buildWhatsAppUrl(`Halo Admin Edukanca, saya ingin tanya stok/COA untuk produk: ${product.name} (${product.packaging || 'Standar'} - ${formatRupiah(product.price)})`)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Tanya WA</span>
+            </a>
+            <button 
+              onclick="addToCart('${product.id}'); closeModal('productDetailModal');" 
+              ${outOfStock ? 'disabled' : ''}
+              class="flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
+                outOfStock 
+                  ? 'bg-slate-200 text-slate-400 cursor-not-allowed' 
+                  : 'bg-[#009688] hover:bg-[#00796B] text-white shadow'
+              }"
+            >
+              <i class="fa-solid fa-cart-plus"></i>
+              <span>${outOfStock ? 'Stok Habis' : 'Tambah ke Keranjang'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('productDetailModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. SHOPPING CART & CHECKOUT (COD, QRIS, BANK TRANSFER, LOGISTICS)
+    // =========================================================================
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cartBadgeCount');
+      const drawerBadge = document.getElementById('drawerCartCount');
+      if (badge) badge.textContent = totalItems;
+      if (drawerBadge) drawerBadge.textContent = totalItems;
+    }
+
+    function addToCart(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || product.stock <= 0) {
+        showToast('Maaf, stok bahan ini sedang habis.', 'error');
+        return;
+      }
+
+      const existing = state.cart.find(item => item.productId === productId);
+      if (existing) {
+        if (existing.qty >= product.stock) {
+          showToast(`Maksimal pembelian sesuai stok tersedia (${product.stock}).`, 'error');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId: product.id, qty: 1 });
+      }
+
+      saveCart();
+      showToast(`"${product.name}" ditambahkan ke keranjang!`, 'success');
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const index = state.cart.findIndex(item => item.productId === productId);
+      if (index === -1) return;
+
+      const product = state.products.find(p => p.id === productId);
+      const maxStock = product ? product.stock : 99;
+      const nextQty = state.cart[index].qty + delta;
+
+      if (nextQty <= 0) {
+        state.cart.splice(index, 1);
+      } else if (nextQty > maxStock) {
+        showToast(`Stok tersedia hanya ${maxStock} unit.`, 'error');
+        return;
+      } else {
+        state.cart[index].qty = nextQty;
+      }
+
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        renderCartDrawer();
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function copyTextToClipboard(text, label = 'Teks') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`, 'success');
+      } catch (err) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function selectShippingOption(shippingId) {
+      state.selectedShippingId = shippingId;
+      renderCartDrawer();
+    }
+
+    function selectPaymentOption(paymentId) {
+      state.selectedPaymentId = paymentId;
+      renderCartDrawer();
+    }
+
+    function selectBankOption(bankCode) {
+      state.selectedBankCode = bankCode;
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const bodyEl = document.getElementById('cartBodyContainer');
+      const footerEl = document.getElementById('cartFooterContainer');
+
+      if (state.cart.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 bg-teal-50 text-[#009688] rounded-full flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-cart-arrow-down"></i>
+            </div>
+            <h4 class="font-bold text-slate-800 text-base mb-1">Keranjang Belanja Kosong</h4>
+            <p class="text-xs text-slate-500 mb-4">Pilih bahan kimia atau alat laboratorium yang Anda butuhkan dari katalog.</p>
+            <button onclick="toggleCartDrawer(false)" class="bg-[#009688] text-white text-xs font-bold px-4 py-2 rounded-xl">
+              Mulai Belanja
+            </button>
+          </div>
+        `;
+        footerEl.innerHTML = '';
+        return;
+      }
+
+      let subtotal = 0;
+      const itemsHTML = state.cart.map(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod) return '';
+        const lineTotal = prod.price * item.qty;
+        subtotal += lineTotal;
+
+        return `
+          <div class="flex gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://placehold.co/100x100/F0FDFA/009688?text=Edukanca'" class="w-16 h-16 rounded-lg object-cover bg-white border border-slate-200 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h5 class="text-xs font-bold text-slate-800 line-clamp-2">${prod.name}</h5>
+              <p class="text-[11px] text-slate-500 mt-0.5">${prod.packaging || 'Standar'}</p>
+              <p class="text-xs font-extrabold text-[#009688] mt-1">${formatRupiah(prod.price)}</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center border border-slate-300 rounded-lg bg-white overflow-hidden">
+                  <button type="button" onclick="updateCartItemQty('${prod.id}', -1)" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100">-</button>
+                  <span class="px-2.5 py-0.5 text-xs font-bold">${item.qty}</span>
+                  <button type="button" onclick="updateCartItemQty('${prod.id}', 1)" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100">+</button>
+                </div>
+                <span class="text-xs font-bold text-slate-700">${formatRupiah(lineTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activeShippings = state.shippingOptions.filter(s => s.enabled);
+      if (!activeShippings.some(s => s.id === state.selectedShippingId) && activeShippings.length > 0) {
+        state.selectedShippingId = activeShippings[0].id;
+      }
+      const chosenShipping = activeShippings.find(s => s.id === state.selectedShippingId) || { id: 'pickup', name: 'Ambil di Gudang', cost: 0 };
+
+      const activePayments = state.paymentOptions.filter(p => p.enabled);
+      if (!activePayments.some(p => p.id === state.selectedPaymentId) && activePayments.length > 0) {
+        state.selectedPaymentId = activePayments[0].id;
+      }
+      const chosenPayment = activePayments.find(p => p.id === state.selectedPaymentId) || { id: 'QRIS', name: 'QRIS', fee: 0 };
+
+      const grandTotal = subtotal + chosenShipping.cost + chosenPayment.fee;
+      const bankInfo = BANK_ACCOUNTS[state.selectedBankCode] || BANK_ACCOUNTS.MANDIRI;
+
+      bodyEl.innerHTML = `
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Daftar Bahan Kimia (${state.cart.length} Item)</h4>
+          ${itemsHTML}
+        </div>
+
+        <!-- Data Penerima -->
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-[#0D2B45] flex items-center gap-1.5">
+            <i class="fa-solid fa-user-check text-[#009688]"></i> Data Penerima & Alamat Tujuan
+          </h4>
+          <input type="text" id="checkoutBuyerName" placeholder="Nama Lengkap / Instansi / Lab *" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#009688]" />
+          <input type="tel" id="checkoutBuyerPhone" placeholder="Nomor WhatsApp Aktif *" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#009688]" />
+          <textarea id="checkoutBuyerAddress" rows="2" placeholder="Alamat lengkap pengiriman (atau tulis Ambil di Gudang) *" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#009688]"></textarea>
+        </div>
+
+        <!-- Jasa Pengiriman -->
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <h4 class="text-xs font-extrabold text-[#0D2B45] flex items-center gap-1.5">
+            <i class="fa-solid fa-truck-fast text-[#009688]"></i> Pilih Pengiriman Logistik Kimia
+          </h4>
+          <div class="space-y-1.5">
+            ${activeShippings.map(ship => `
+              <label class="flex items-start justify-between gap-2 p-2.5 rounded-lg border cursor-pointer text-xs transition ${
+                state.selectedShippingId === ship.id ? 'border-[#009688] bg-teal-50/60' : 'border-slate-200 hover:bg-slate-50'
+              }">
+                <div class="flex items-start gap-2">
+                  <input type="radio" name="shippingChoice" value="${ship.id}" ${state.selectedShippingId === ship.id ? 'checked' : ''} onchange="selectShippingOption('${ship.id}')" class="mt-0.5 accent-[#009688]" />
+                  <div>
+                    <p class="font-bold text-slate-800">${ship.name}</p>
+                    <p class="text-[11px] text-slate-500">${ship.eta}</p>
+                  </div>
+                </div>
+                <span class="font-extrabold text-[#009688] shrink-0">${ship.cost === 0 ? 'GRATIS' : formatRupiah(ship.cost)}</span>
+              </label>
+            `).join('')}
+          </div>
+
+          ${chosenShipping.id === 'pickup' ? `
+            <div class="bg-teal-50 border border-teal-200 rounded-lg p-2.5 text-[11px] text-slate-700 space-y-1.5">
+              <p class="font-bold text-[#0D2B45]">Alamat Pengambilan Gudang Edukanca:</p>
+              <p>${state.storeProfile.address}</p>
+              <button type="button" onclick="copyTextToClipboard('${state.storeProfile.address.replace(/'/g, "\\'")}', 'Alamat Gudang')" class="bg-[#0D2B45] text-white px-2.5 py-1 rounded text-[10px] font-bold">
+                <i class="fa-regular fa-copy mr-1"></i>Salin Alamat
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Metode Pembayaran -->
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-[#0D2B45] flex items-center gap-1.5">
+            <i class="fa-solid fa-wallet text-[#009688]"></i> Metode Pembayaran (COD, QRIS & Bank)
+          </h4>
+          <div class="space-y-1.5">
+            ${activePayments.map(pay => `
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-lg border cursor-pointer text-xs transition ${
+                state.selectedPaymentId === pay.id ? 'border-[#009688] bg-teal-50/60' : 'border-slate-200 hover:bg-slate-50'
+              }">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="paymentChoice" value="${pay.id}" ${state.selectedPaymentId === pay.id ? 'checked' : ''} onchange="selectPaymentOption('${pay.id}')" class="accent-[#009688]" />
+                  <span class="font-bold text-slate-800">${pay.name}</span>
+                </div>
+                <span class="text-[11px] font-bold text-slate-500 shrink-0">${pay.fee > 0 ? '+' + formatRupiah(pay.fee) : 'Bebas Biaya'}</span>
+              </label>
+            `).join('')}
+          </div>
+
+          ${state.selectedPaymentId === 'QRIS' ? `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#0D2B45] text-emerald-300 px-2 py-0.5 rounded">QRIS EDUKANCA KIMIA</span>
+              <div class="w-28 h-28 mx-auto bg-white p-2 rounded-lg border border-slate-300 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-[#0D2B45]">
+                  <rect x="8" y="8" width="26" height="26" fill="none" stroke="#0D2B45" stroke-width="5"/>
+                  <rect x="15" y="15" width="12" height="12"/>
+                  <rect x="66" y="8" width="26" height="26" fill="none" stroke="#0D2B45" stroke-width="5"/>
+                  <rect x="73" y="15" width="12" height="12"/>
+                  <rect x="8" y="66" width="26" height="26" fill="none" stroke="#0D2B45" stroke-width="5"/>
+                  <rect x="15" y="73" width="12" height="12"/>
+                  <rect x="42" y="12" width="8" height="8"/><rect x="52" y="22" width="8" height="8"/>
+                  <rect x="40" y="40" width="20" height="20" fill="#009688"/>
+                  <rect x="12" y="44" width="10" height="10"/><rect x="70" y="46" width="12" height="8"/>
+                  <rect x="44" y="70" width="10" height="10"/><rect x="68" y="68" width="22" height="22" fill="none" stroke="#0D2B45" stroke-width="4"/>
+                </svg>
+              </div>
+              <p class="text-[11px] text-slate-600">Scan QRIS di atas dengan aplikasi e-Wallet atau Mobile Banking Anda.</p>
+            </div>
+          ` : ''}
+
+          ${state.selectedPaymentId === 'TRANSFER' ? `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+              <label class="block font-bold text-slate-700 text-[11px]">Pilih Bank Tujuan Transfer:</label>
+              <select onchange="selectBankOption(this.value)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg font-semibold">
+                ${Object.entries(BANK_ACCOUNTS).map(([code, info]) => `
+                  <option value="${code}" ${state.selectedBankCode === code ? 'selected' : ''}>${info.name}</option>
+                `).join('')}
+              </select>
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] text-slate-500">${bankInfo.name} - a.n. ${bankInfo.holder}</p>
+                  <p class="font-mono font-extrabold text-sm text-[#0D2B45]">${bankInfo.acc}</p>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('${bankInfo.acc}', 'Nomor Rekening ${bankInfo.name}')" class="bg-[#009688] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+                  Salin
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      footerEl.innerHTML = `
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-500">
+            <span>Subtotal Produk</span>
+            <span>${formatRupiah(subtotal)}</span>
+          </div>
+          <div class="flex justify-between text-slate-500">
+            <span>Ongkos Kirim</span>
+            <span>${chosenShipping.cost === 0 ? 'Gratis' : formatRupiah(chosenShipping.cost)}</span>
+          </div>
+          ${chosenPayment.fee > 0 ? `
+            <div class="flex justify-between text-slate-500">
+              <span>Biaya Layanan COD</span>
+              <span>${formatRupiah(chosenPayment.fee)}</span>
+            </div>
+          ` : ''}
+          <div class="flex justify-between text-sm font-extrabold text-[#0D2B45] pt-1.5 border-t border-slate-200">
+            <span>Total Pembayaran</span>
+            <span class="text-[#009688]">${formatRupiah(grandTotal)}</span>
+          </div>
+        </div>
+        <button 
+          type="button" 
+          onclick="processCheckout()" 
+          class="w-full bg-[#009688] hover:bg-[#00796B] text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-xs sm:text-sm"
+        >
+          <i class="fa-solid fa-lock"></i>
+          <span>Buat Pesanan Sekarang (${formatRupiah(grandTotal)})</span>
+        </button>
+      `;
+    }
+
+    async function processCheckout() {
+      const buyerName = document.getElementById('checkoutBuyerName')?.value.trim();
+      const buyerPhone = document.getElementById('checkoutBuyerPhone')?.value.trim();
+      const buyerAddress = document.getElementById('checkoutBuyerAddress')?.value.trim();
+
+      if (!buyerName || !buyerPhone || !buyerAddress) {
+        showToast('Harap lengkapi Nama, No. WhatsApp, dan Alamat tujuan.', 'error');
+        return;
+      }
+
+      const activeShippings = state.shippingOptions.filter(s => s.enabled);
+      const chosenShipping = activeShippings.find(s => s.id === state.selectedShippingId) || { name: 'Ambil di Gudang', cost: 0 };
+      const activePayments = state.paymentOptions.filter(p => p.enabled);
+      const chosenPayment = activePayments.find(p => p.id === state.selectedPaymentId) || { id: 'QRIS', name: 'QRIS', fee: 0 };
+
+      let subtotal = 0;
+      const orderItems = [];
+      const updatedProductsToSave = [];
+
+      for (const item of state.cart) {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod) continue;
+        if (prod.stock < item.qty) {
+          showToast(`Stok "${prod.name}" tidak mencukupi.`, 'error');
+          return;
+        }
+        prod.stock -= item.qty;
+        prod.sold = (prod.sold || 0) + item.qty;
+        updatedProductsToSave.push({ ...prod });
+        subtotal += prod.price * item.qty;
+        orderItems.push({
+          name: prod.name,
+          packaging: prod.packaging,
+          qty: item.qty,
+          price: prod.price
+        });
+      }
+
+      const total = subtotal + chosenShipping.cost + chosenPayment.fee;
+      const paymentDetail = chosenPayment.id === 'TRANSFER'
+        ? `${chosenPayment.name} (${BANK_ACCOUNTS[state.selectedBankCode]?.name || 'Mandiri'})`
+        : chosenPayment.name;
+
+      const newOrder = {
+        id: 'EDU-' + Date.now().toString().slice(-6),
+        createdAt: Date.now(),
+        date: new Date().toLocaleString('id-ID'),
+        buyerName,
+        buyerPhone,
+        buyerAddress,
+        shippingName: chosenShipping.name,
+        paymentMethod: paymentDetail,
+        items: orderItems,
+        total,
+        status: 'Menunggu Konfirmasi',
+        trackingNumber: '',
+        driverOrCourierInfo: '',
+        safetyChecked: false,
+        timeline: [
+          {
+            status: 'Menunggu Konfirmasi',
+            time: new Date().toLocaleString('id-ID'),
+            note: 'Pesanan berhasil dibuat oleh pembeli dan masuk ke sistem Edukanca.'
+          }
+        ]
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      saveCart();
+
+      // Persist updated stock and new order permanently to Cloud Firestore
+      for (const updatedProd of updatedProductsToSave) {
+        await persistProductToCloud(updatedProd);
+      }
+      await persistOrderToCloud(newOrder);
+
+      toggleCartDrawer(false);
+      renderProductGrid();
+      renderCategoryButtons();
+
+      const trackBtn = document.getElementById('receiptTrackOrderBtn');
+      if (trackBtn) {
+        trackBtn.setAttribute('onclick', `closeModal('checkoutSuccessModal'); openOrderTrackingModal('${newOrder.id}');`);
+      }
+
+      document.getElementById('checkoutReceiptSummary').innerHTML = `
+        <p><span class="text-slate-500">No. Pesanan:</span> <strong class="text-[#0D2B45]">${newOrder.id}</strong> <button type="button" onclick="copyTextToClipboard('${newOrder.id}', 'Nomor Pesanan')" class="ml-1 text-[10px] bg-slate-200 hover:bg-slate-300 px-1.5 py-0.5 rounded font-bold">Salin</button></p>
+        <p><span class="text-slate-500">Status Awal:</span> <strong class="text-amber-700">${newOrder.status}</strong></p>
+        <p><span class="text-slate-500">Pemesan:</span> <strong>${newOrder.buyerName}</strong> (${newOrder.buyerPhone})</p>
+        <p><span class="text-slate-500">Kurir:</span> <strong>${newOrder.shippingName}</strong></p>
+        <p><span class="text-slate-500">Pembayaran:</span> <strong>${newOrder.paymentMethod}</strong></p>
+        <p><span class="text-slate-500">Total Bayar:</span> <strong class="text-[#009688] text-sm">${formatRupiah(newOrder.total)}</strong></p>
+        <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-200">Asal Pengiriman: ${state.storeProfile.address} (WA: ${state.storeProfile.phone})</p>
+      `;
+
+      const receiptWaBtn = document.getElementById('receiptConfirmWaBtn');
+      if (receiptWaBtn) {
+        const itemsSummary = newOrder.items.map(i => `- ${i.name} (${i.qty}x)`).join('\n');
+        const waMsg = `Halo Admin Edukanca, saya telah membuat pesanan:\n*No. Pesanan:* ${newOrder.id}\n*Nama:* ${newOrder.buyerName}\n*Kurir:* ${newOrder.shippingName}\n*Pembayaran:* ${newOrder.paymentMethod}\n*Total:* ${formatRupiah(newOrder.total)}\n\n*Produk:*\n${itemsSummary}`;
+        receiptWaBtn.href = buildWhatsAppUrl(waMsg);
+      }
+
+      document.getElementById('checkoutSuccessModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6B. ORDER FULFILLMENT PROGRESS & BUYER ORDER TRACKING
+    // =========================================================================
+    function getOrderStatusBadgeClass(status) {
+      switch (status) {
+        case 'Menunggu Konfirmasi':
+          return 'bg-amber-100 text-amber-800 border-amber-200';
+        case 'Dikonfirmasi & Dikemas':
+          return 'bg-sky-100 text-sky-800 border-sky-200';
+        case 'Dalam Pengiriman':
+          return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        case 'Pesanan Selesai':
+          return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'Dibatalkan':
+          return 'bg-red-100 text-red-700 border-red-200';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function getOrderStepIndex(status) {
+      if (status === 'Dibatalkan') return -1;
+      if (status === 'Menunggu Konfirmasi') return 0;
+      if (status === 'Dikonfirmasi & Dikemas') return 1;
+      if (status === 'Dalam Pengiriman') return 2;
+      if (status === 'Pesanan Selesai') return 3;
+      return 0;
+    }
+
+    function buildBuyerWhatsAppProgressUrl(order) {
+      const waDigits = getWhatsAppDigits(order.buyerPhone);
+      const itemsText = (order.items || []).map(i => `- ${i.name} (${i.qty}x)`).join('\n');
+      const resiLine = order.trackingNumber ? `\n*No. Resi / Plat Kurir:* ${order.trackingNumber}` : '';
+      const driverLine = order.driverOrCourierInfo ? `\n*Info Driver / Ekspedisi:* ${order.driverOrCourierInfo}` : '';
+      const msg = `Halo Kak *${order.buyerName}*,\nUpdate progres pesanan Anda di *Edukanca - Bahan Kimia & Laboratorium*:\n\n*No. Pesanan:* ${order.id}\n*Status Terkini:* ${order.status}${resiLine}${driverLine}\n*Kurir:* ${order.shippingName}\n*Total:* ${formatRupiah(order.total)}\n\n*Rincian Produk:*\n${itemsText}\n\nTerima kasih telah berbelanja di Edukanca!`;
+      return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function updateOrderFulfillment(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const statusSelect = document.getElementById(`orderStatusSelect_${orderId}`);
+      const resiInput = document.getElementById(`orderResiInput_${orderId}`);
+      const driverInput = document.getElementById(`orderDriverInput_${orderId}`);
+      const noteInput = document.getElementById(`orderNoteInput_${orderId}`);
+      const safetyCheckbox = document.getElementById(`orderSafetyCheck_${orderId}`);
+
+      const newStatus = statusSelect ? statusSelect.value : order.status;
+      const newResi = resiInput ? resiInput.value.trim() : (order.trackingNumber || '');
+      const newDriver = driverInput ? driverInput.value.trim() : (order.driverOrCourierInfo || '');
+      const customNote = noteInput ? noteInput.value.trim() : '';
+      const safetyChecked = safetyCheckbox ? safetyCheckbox.checked : Boolean(order.safetyChecked);
+
+      if (newStatus === 'Dalam Pengiriman' && !newResi) {
+        showToast('Harap isi Nomor Resi atau Plat Nomor Kurir sebelum mengubah ke Dalam Pengiriman.', 'error');
+        return;
+      }
+
+      let defaultNote = `Status diperbarui oleh Seller menjadi "${newStatus}".`;
+      if (newStatus === 'Dikonfirmasi & Dikemas') {
+        defaultNote = safetyChecked
+          ? 'Pesanan dikonfirmasi, dikemas aman & telah lulus B3/Non-B3 Safety Check Gudang Pasar Kemis.'
+          : 'Pesanan telah dikonfirmasi dan sedang dalam proses pengemasan di Gudang Edukanca.';
+      } else if (newStatus === 'Dalam Pengiriman') {
+        defaultNote = `Paket telah diserahkan ke kurir (${newDriver || order.shippingName}) dengan Resi/Plat: ${newResi}.`;
+      } else if (newStatus === 'Pesanan Selesai') {
+        defaultNote = 'Pesanan telah diterima dengan baik oleh pembeli. Transaksi selesai.';
+      } else if (newStatus === 'Dibatalkan') {
+        defaultNote = 'Pesanan dibatalkan oleh Admin Seller Centre.';
+      }
+
+      const logEntry = {
+        status: newStatus,
+        time: new Date().toLocaleString('id-ID'),
+        note: customNote || defaultNote
+      };
+
+      const timeline = Array.isArray(order.timeline) ? [...order.timeline] : [];
+      timeline.unshift(logEntry);
+
+      const updatedOrder = {
+        ...order,
+        status: newStatus,
+        trackingNumber: newResi,
+        driverOrCourierInfo: newDriver,
+        safetyChecked,
+        timeline,
+        updatedAt: Date.now()
+      };
+
+      const idx = state.orders.findIndex(o => o.id === orderId);
+      if (idx !== -1) state.orders[idx] = updatedOrder;
+
+      await persistOrderToCloud(updatedOrder);
+      renderAdminOrderList();
+      showToast(`Progres pesanan ${orderId} disimpan ke database cloud!`, 'success');
+    }
+
+    function exportOrdersCSV() {
+      if (state.orders.length === 0) {
+        showToast('Belum ada data pesanan untuk diekspor.', 'info');
+        return;
+      }
+      const headers = ['No_Pesanan', 'Tanggal', 'Nama_Pembeli', 'No_HP', 'Alamat', 'Kurir', 'No_Resi', 'Pembayaran', 'Status', 'Total'];
+      const rows = state.orders.map(o => [
+        o.id,
+        `"${(o.date || '').replace(/"/g, '""')}"`,
+        `"${(o.buyerName || '').replace(/"/g, '""')}"`,
+        `"${(o.buyerPhone || '').replace(/"/g, '""')}"`,
+        `"${(o.buyerAddress || '').replace(/"/g, '""')}"`,
+        `"${(o.shippingName || '').replace(/"/g, '""')}"`,
+        `"${(o.trackingNumber || '-').replace(/"/g, '""')}"`,
+        `"${(o.paymentMethod || '').replace(/"/g, '""')}"`,
+        `"${(o.status || '').replace(/"/g, '""')}"`,
+        o.total || 0
+      ]);
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `laporan-pesanan-edukanca-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Laporan pesanan (.csv) berhasil diunduh!', 'success');
+    }
+
+    function openOrderTrackingModal(prefillQuery = '') {
+      const modal = document.getElementById('orderTrackingModal');
+      const input = document.getElementById('trackingQueryInput');
+      if (input && prefillQuery) {
+        input.value = prefillQuery;
+      }
+      renderOrderTrackingResults(input ? input.value : '');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function handleTrackOrderSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('trackingQueryInput')?.value || '';
+      renderOrderTrackingResults(query);
+    }
+
+    function renderOrderTrackingResults(rawQuery) {
+      const container = document.getElementById('orderTrackingResultContainer');
+      if (!container) return;
+
+      const q = (rawQuery || '').trim().toLowerCase();
+      if (!q) {
+        container.innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center space-y-2">
+            <div class="w-12 h-12 bg-teal-100 text-[#009688] rounded-full flex items-center justify-center mx-auto text-xl">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h4 class="font-bold text-sm text-[#0D2B45]">Masukkan Nomor Pesanan atau Nomor WhatsApp</h4>
+            <p class="text-xs text-slate-500">Contoh: <span class="font-mono font-bold text-[#009688]">EDU-123456</span> atau nomor HP yang Anda gunakan saat checkout.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const matches = state.orders.filter(o =>
+        (o.id && o.id.toLowerCase().includes(q)) ||
+        (o.buyerPhone && o.buyerPhone.replace(/\D/g, '').includes(q.replace(/\D/g, '')) && q.replace(/\D/g, '').length >= 4) ||
+        (o.buyerName && o.buyerName.toLowerCase().includes(q))
+      );
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-center space-y-2">
+            <p class="text-xs sm:text-sm font-bold text-amber-900">Pesanan dengan kata kunci "${rawQuery}" belum ditemukan.</p>
+            <p class="text-xs text-amber-700">Pastikan Nomor Pesanan (EDU-xxxxxx) atau Nomor WhatsApp sudah sesuai.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches.map(order => {
+        const stepIdx = getOrderStepIndex(order.status);
+        const timelineList = Array.isArray(order.timeline) && order.timeline.length > 0
+          ? order.timeline
+          : [{ status: order.status, time: order.date, note: 'Pesanan sedang diproses oleh gudang Edukanca.' }];
+
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3.5 bg-white shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div>
+                <span class="font-extrabold text-sm text-[#0D2B45]">${order.id}</span>
+                <span class="text-[11px] text-slate-400 ml-2">${order.date}</span>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full border ${getOrderStatusBadgeClass(order.status)}">
+                ${order.status}
+              </span>
+            </div>
+
+            ${stepIdx >= 0 ? `
+            <div class="bg-teal-50/60 rounded-xl p-3 border border-teal-100">
+              <div class="grid grid-cols-4 gap-1 text-center text-[10px] sm:text-xs">
+                ${['Konfirmasi', 'Dikemas', 'Dikirim', 'Selesai'].map((label, i) => `
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs ${
+                      i <= stepIdx ? 'bg-[#009688] text-white shadow-2xs' : 'bg-slate-200 text-slate-500'
+                    }">
+                      ${i < stepIdx ? '<i class="fa-solid fa-check"></i>' : (i + 1)}
+                    </div>
+                    <span class="${i <= stepIdx ? 'font-bold text-[#0D2B45]' : 'text-slate-400'}">${label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div>
+                <p class="text-slate-500">Penerima: <strong class="text-slate-800">${order.buyerName}</strong></p>
+                <p class="text-slate-500">Kurir: <strong class="text-slate-800">${order.shippingName}</strong></p>
+              </div>
+              <div class="sm:text-right">
+                <p class="text-slate-500">Total: <strong class="text-[#009688]">${formatRupiah(order.total)}</strong></p>
+                ${order.trackingNumber ? `<p class="text-slate-700 mt-0.5">Resi/Plat: <strong class="font-mono bg-white px-2 py-0.5 rounded border border-slate-300 text-[#0D2B45]">${order.trackingNumber}</strong></p>` : ''}
+                ${order.driverOrCourierInfo ? `<p class="text-[11px] text-slate-500 mt-0.5">Info Kurir: ${order.driverOrCourierInfo}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h5 class="text-xs font-extrabold text-[#0D2B45] flex items-center gap-1.5">
+                <i class="fa-solid fa-timeline text-[#009688]"></i> Riwayat Progres Pengiriman
+              </h5>
+              <div class="space-y-2 pl-2 border-l-2 border-[#009688]/40">
+                ${timelineList.map((log, idx) => `
+                  <div class="relative pl-3 text-xs">
+                    <span class="w-2.5 h-2.5 rounded-full absolute -left-[17px] top-1 ${idx === 0 ? 'bg-[#009688] ring-4 ring-teal-100' : 'bg-slate-300'}"></span>
+                    <p class="font-bold text-[#0D2B45]">${log.status} <span class="font-normal text-[11px] text-slate-400">• ${log.time}</span></p>
+                    <p class="text-slate-600 text-[11px] mt-0.5">${log.note}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. ADMIN SELLER CENTRE: UPLOAD, EDIT, DELETE, ORDERS & STORE SETTINGS
+    // =========================================================================
+    function refreshAdminDashboard() {
+      const totalProducts = state.products.length;
+      const totalStock = state.products.reduce((sum, p) => sum + Number(p.stock || 0), 0);
+      const totalOrders = state.orders.length;
+      const totalRevenue = state.orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+      document.getElementById('statTotalProducts').textContent = totalProducts;
+      document.getElementById('statTotalStock').textContent = totalStock;
+      document.getElementById('statTotalOrders').textContent = totalOrders;
+      document.getElementById('statTotalRevenue').textContent = formatRupiah(totalRevenue);
+      document.getElementById('adminOrderCountPill').textContent = totalOrders;
+
+      renderAdminProductList();
+      renderAdminOrderList();
+      renderAdminSettings();
+    }
+
+    function switchAdminSubTab(tabName) {
+      const panes = {
+        products: document.getElementById('adminProductsPane'),
+        orders: document.getElementById('adminOrdersPane'),
+        settings: document.getElementById('adminSettingsPane')
+      };
+      const tabs = {
+        products: document.getElementById('adminSubTabProducts'),
+        orders: document.getElementById('adminSubTabOrders'),
+        settings: document.getElementById('adminSubTabSettings')
+      };
+
+      Object.keys(panes).forEach(key => {
+        const isActive = key === tabName;
+        panes[key].classList.toggle('hidden', !isActive);
+        tabs[key].className = isActive
+          ? 'pb-3 text-sm font-bold border-b-2 border-[#009688] text-[#0D2B45] flex items-center gap-2 whitespace-nowrap'
+          : 'pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap';
+      });
+    }
+
+    function switchImageInputMode(mode) {
+      state.imageInputMode = mode;
+      const fileWrap = document.getElementById('imageFileInputWrapper');
+      const urlWrap = document.getElementById('imageUrlInputWrapper');
+      const tabFile = document.getElementById('imgTabFile');
+      const tabUrl = document.getElementById('imgTabUrl');
+
+      if (mode === 'file') {
+        fileWrap.classList.remove('hidden');
+        urlWrap.classList.add('hidden');
+        tabFile.className = 'px-2.5 py-1 rounded-md bg-[#009688] text-white transition';
+        tabUrl.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+      } else {
+        fileWrap.classList.add('hidden');
+        urlWrap.classList.remove('hidden');
+        tabUrl.className = 'px-2.5 py-1 rounded-md bg-[#009688] text-white transition';
+        tabFile.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    function handleLocalImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 750 * 1024) {
+        showToast('Ukuran foto melebihi 750KB. Gunakan gambar lebih ringan atau Link URL agar tersimpan permanen di cloud.', 'error');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.uploadedImageBase64 = e.target.result;
+        document.getElementById('prodImagePreview').src = state.uploadedImageBase64;
+        document.getElementById('imageSourceStatus').textContent = `File terpilih: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleUrlImagePreview(url) {
+      const cleanUrl = url.trim();
+      if (cleanUrl) {
+        document.getElementById('prodImagePreview').src = cleanUrl;
+        document.getElementById('imageSourceStatus').textContent = 'Menggunakan tautan URL gambar.';
+      }
+    }
+
+    async function handleProductSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const grade = document.getElementById('prodGrade').value;
+      const packaging = document.getElementById('prodPackaging').value.trim();
+      const hazard = document.getElementById('prodHazard').value;
+      const price = Number(document.getElementById('prodPrice').value);
+      const stock = Number(document.getElementById('prodStock').value);
+      const description = document.getElementById('prodDesc').value.trim();
+
+      let image = 'https://placehold.co/400x400/F0FDFA/009688?text=Edukanca';
+      if (state.imageInputMode === 'file' && state.uploadedImageBase64) {
+        image = state.uploadedImageBase64;
+      } else if (state.imageInputMode === 'url' && document.getElementById('prodImageUrl').value.trim()) {
+        image = document.getElementById('prodImageUrl').value.trim();
+      } else if (editId) {
+        const existing = state.products.find(p => p.id === editId);
+        if (existing) image = existing.image;
+      }
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          const updatedProduct = {
+            ...state.products[idx],
+            name,
+            category,
+            grade,
+            packaging,
+            hazard,
+            price,
+            stock,
+            image,
+            description
+          };
+          state.products[idx] = updatedProduct;
+          await persistProductToCloud(updatedProduct);
+          showToast(`Bahan kimia "${name}" berhasil diperbarui secara permanen!`, 'success');
+        }
+      } else {
+        const newProduct = {
+          id: 'chem-' + Date.now(),
+          createdAt: Date.now(),
+          name,
+          category,
+          grade,
+          packaging,
+          hazard,
+          price,
+          stock,
+          sold: 0,
+          rating: 5.0,
+          image,
+          description
+        };
+        state.products.unshift(newProduct);
+        await persistProductToCloud(newProduct);
+        showToast(`Bahan kimia "${name}" berhasil disimpan permanen ke toko!`, 'success');
+      }
+
+      resetProductForm();
+      renderCategoryButtons();
+      refreshAdminDashboard();
+    }
+
+    function editProduct(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      document.getElementById('editProductId').value = prod.id;
+      document.getElementById('prodName').value = prod.name;
+      document.getElementById('prodCategory').value = prod.category;
+      document.getElementById('prodGrade').value = prod.grade || 'Teknis (Technical)';
+      document.getElementById('prodPackaging').value = prod.packaging || '';
+      document.getElementById('prodHazard').value = prod.hazard || 'Aman / Non-B3';
+      document.getElementById('prodPrice').value = prod.price;
+      document.getElementById('prodStock').value = prod.stock;
+      document.getElementById('prodDesc').value = prod.description || '';
+      document.getElementById('prodImagePreview').src = prod.image;
+      state.uploadedImageBase64 = '';
+
+      document.getElementById('formProductTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-[#009688]"></i> Edit Bahan Kimia';
+      document.getElementById('submitProductBtnText').textContent = 'Simpan Perubahan';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      state.uploadedImageBase64 = '';
+      document.getElementById('prodImagePreview').src = 'https://placehold.co/200x200/F0FDFA/009688?text=Edukanca';
+      document.getElementById('imageSourceStatus').textContent = 'Menggunakan gambar default jika kosong.';
+      document.getElementById('formProductTitle').innerHTML = '<i class="fa-solid fa-circle-plus text-[#009688]"></i> Upload Bahan Kimia Baru';
+      document.getElementById('submitProductBtnText').textContent = 'Simpan & Tayangkan Bahan Kimia';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    async function deleteProduct(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      state.products = state.products.filter(p => p.id !== productId);
+      state.cart = state.cart.filter(c => c.productId !== productId);
+      saveCart();
+      await removeProductFromCloud(productId);
+      renderCategoryButtons();
+      refreshAdminDashboard();
+      showToast(`"${prod.name}" telah dihapus secara permanen dari katalog.`, 'info');
+    }
+
+    function renderAdminProductList() {
+      const container = document.getElementById('adminProductListContainer');
+      const keyword = (document.getElementById('adminProductSearch')?.value || '').trim().toLowerCase();
+
+      const filtered = state.products.filter(p =>
+        p.name.toLowerCase().includes(keyword) ||
+        p.category.toLowerCase().includes(keyword) ||
+        (p.grade && p.grade.toLowerCase().includes(keyword))
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Tidak ada bahan kimia yang cocok dengan pencarian.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(prod => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:border-[#009688] bg-slate-50/50 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://placehold.co/100x100/F0FDFA/009688?text=Edukanca'" class="w-14 h-14 rounded-xl object-cover bg-white border border-slate-200 shrink-0" />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold bg-teal-100 text-[#0D2B45] px-2 py-0.5 rounded">${prod.category}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${prod.packaging || ''}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-800 truncate mt-0.5">${prod.name}</h4>
+              <div class="flex items-center gap-3 text-xs mt-1">
+                <span class="font-extrabold text-[#009688]">${formatRupiah(prod.price)}</span>
+                <span class="text-slate-500">Stok: <strong class="text-slate-800">${prod.stock}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editProduct('${prod.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition" title="Edit">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button onclick="deleteProduct('${prod.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition" title="Hapus">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminOrderList() {
+      const container = document.getElementById('adminOrderListContainer');
+      if (state.orders.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Belum ada pesanan masuk dari pembeli.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map(order => `
+        <div class="border border-slate-200 rounded-xl p-4 space-y-2.5 bg-slate-50/60">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+            <div>
+              <span class="font-extrabold text-xs sm:text-sm text-[#0D2B45]">${order.id}</span>
+              <span class="text-[11px] text-slate-500 ml-2">${order.date}</span>
+            </div>
+            <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${order.status}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div>
+              <p class="text-slate-500">Pemesan: <strong class="text-slate-800">${order.buyerName}</strong> (${order.buyerPhone})</p>
+              <p class="text-slate-500">Alamat: <span class="text-slate-700">${order.buyerAddress}</span></p>
+            </div>
+            <div class="sm:text-right">
+              <p class="text-slate-500">Kurir: <strong class="text-slate-800">${order.shippingName}</strong></p>
+              <p class="text-slate-500">Pembayaran: <strong class="text-[#009688]">${order.paymentMethod}</strong></p>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs space-y-1">
+            ${order.items.map(i => `
+              <div class="flex justify-between">
+                <span>${i.name} (${i.qty}x)</span>
+                <span class="font-semibold">${formatRupiah(i.price * i.qty)}</span>
+              </div>
+            `).join('')}
+            <div class="flex justify-between font-extrabold text-[#0D2B45] pt-1 border-t border-slate-100">
+              <span>Total Transaksi</span>
+              <span class="text-[#009688]">${formatRupiah(order.total)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function clearOrderHistory() {
+      const ordersToDelete = [...state.orders];
+      state.orders = [];
+      refreshAdminDashboard();
+      if (db && state.currentUser) {
+        updateCloudSyncIndicator('syncing', 'Membersihkan Riwayat...');
+        for (const ord of ordersToDelete) {
+          await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'orders', ord.id));
+        }
+        updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+      }
+      showToast('Riwayat pesanan berhasil dibersihkan secara permanen.', 'info');
+    }
+
+    function renderAdminSettings() {
+      const nameInput = document.getElementById('settingStoreName');
+      const originInput = document.getElementById('settingStoreOrigin');
+      const phoneInput = document.getElementById('settingStorePhone');
+      const addrInput = document.getElementById('settingStoreAddress');
+
+      if (nameInput) nameInput.value = state.storeProfile.name || '';
+      if (originInput) originInput.value = state.storeProfile.origin || '';
+      if (phoneInput) phoneInput.value = state.storeProfile.phone || '';
+      if (addrInput) addrInput.value = state.storeProfile.address || '';
+
+      const shipContainer = document.getElementById('adminShippingToggles');
+      if (shipContainer) {
+        shipContainer.innerHTML = state.shippingOptions.map((ship, idx) => `
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800">${ship.name}</p>
+              <p class="text-[11px] text-slate-500">${ship.eta} • ${ship.cost === 0 ? 'Gratis' : formatRupiah(ship.cost)}</p>
+            </div>
+            <input 
+              type="checkbox" 
+              ${ship.enabled ? 'checked' : ''} 
+              onchange="toggleShippingOption(${idx}, this.checked)" 
+              class="w-4 h-4 accent-[#009688] shrink-0"
+            />
+          </label>
+        `).join('');
+      }
+
+      const payContainer = document.getElementById('adminPaymentToggles');
+      if (payContainer) {
+        payContainer.innerHTML = state.paymentOptions.map((pay, idx) => `
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800">${pay.name}</p>
+              <p class="text-[11px] text-slate-500">${pay.fee > 0 ? 'Biaya layanan: ' + formatRupiah(pay.fee) : 'Bebas biaya layanan'}</p>
+            </div>
+            <input 
+              type="checkbox" 
+              ${pay.enabled ? 'checked' : ''} 
+              onchange="togglePaymentOption(${idx}, this.checked)" 
+              class="w-4 h-4 accent-[#009688] shrink-0"
+            />
+          </label>
+        `).join('');
+      }
+    }
+
+    async function toggleShippingOption(idx, enabled) {
+      state.shippingOptions[idx].enabled = enabled;
+      await persistStoreConfigToCloud();
+      showToast('Pengaturan kurir disimpan permanen.', 'success');
+    }
+
+    async function togglePaymentOption(idx, enabled) {
+      state.paymentOptions[idx].enabled = enabled;
+      await persistStoreConfigToCloud();
+      showToast('Pengaturan metode pembayaran disimpan permanen.', 'success');
+    }
+
+    async function handleSaveStoreProfile(e) {
+      e.preventDefault();
+      state.storeProfile.name = document.getElementById('settingStoreName').value.trim();
+      state.storeProfile.origin = document.getElementById('settingStoreOrigin').value.trim();
+      state.storeProfile.phone = document.getElementById('settingStorePhone').value.trim();
+      state.storeProfile.address = document.getElementById('settingStoreAddress').value.trim();
+      renderStoreBrandUI();
+      await persistStoreConfigToCloud();
+      showToast('Profil & alamat gudang toko berhasil disimpan permanen!', 'success');
+    }
+
+    function handleStoreLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 750 * 1024) {
+        showToast('Ukuran logo maksimal 750KB agar tersimpan permanen di cloud.', 'error');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        state.storeProfile.customLogo = e.target.result;
+        renderStoreBrandUI();
+        await persistStoreConfigToCloud();
+        showToast('Logo toko berhasil disimpan permanen!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function resetStoreLogoDefault() {
+      state.storeProfile.customLogo = '';
+      renderStoreBrandUI();
+      await persistStoreConfigToCloud();
+      showToast('Logo toko dikembalikan ke bawaan Edukanca.', 'info');
+    }
+
+    async function resetToDefaultData() {
+      const currentIds = state.products.map(p => p.id);
+      state.products = DEFAULT_PRODUCTS.map((p, idx) => ({
+        ...p,
+        createdAt: Date.now() - idx * 100
+      }));
+      state.cart = [];
+      saveCart();
+
+      if (db && state.currentUser) {
+        updateCloudSyncIndicator('syncing', 'Mereset Katalog Permanen...');
+        for (const oldId of currentIds) {
+          if (!state.products.some(np => np.id === oldId)) {
+            await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', oldId));
+          }
+        }
+        for (const prod of state.products) {
+          await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', prod.id), prod);
+        }
+        updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+      }
+
+      resetProductForm();
+      renderCategoryButtons();
+      renderHazardButtons();
+      refreshAdminDashboard();
+      showToast('Katalog 24 produk kimia & lab berhasil dikembalikan & disimpan permanen!', 'success');
+    }
+
+    // =========================================================================
+    // 8. JSON BACKUP & RESTORE (EXTRA PERMANENT ARCHIVE LAYER)
+    // =========================================================================
+    function exportBackupJSON() {
+      const backupPayload = {
+        app: 'Edukanca - Bahan Kimia & Laboratorium',
+        exportedAt: new Date().toISOString(),
+        storeProfile: state.storeProfile,
+        shippingOptions: state.shippingOptions,
+        paymentOptions: state.paymentOptions,
+        products: state.products,
+        orders: state.orders
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `backup-edukanca-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File backup permanen (.json) berhasil diunduh!', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.products)) {
+            showToast('Format file backup JSON tidak valid.', 'error');
+            return;
+          }
+
+          updateCloudSyncIndicator('syncing', 'Memulihkan Backup JSON...');
+
+          if (parsed.storeProfile) {
+            state.storeProfile = { ...DEFAULT_STORE_PROFILE, ...parsed.storeProfile };
+          }
+          if (Array.isArray(parsed.shippingOptions)) {
+            state.shippingOptions = parsed.shippingOptions;
+          }
+          if (Array.isArray(parsed.paymentOptions)) {
+            state.paymentOptions = parsed.paymentOptions;
+          }
+
+          const oldProductIds = state.products.map(p => p.id);
+          state.products = parsed.products;
+          state.orders = Array.isArray(parsed.orders) ? parsed.orders : state.orders;
+
+          if (db && state.currentUser) {
+            await persistStoreConfigToCloud();
+            for (const oldId of oldProductIds) {
+              if (!state.products.some(np => np.id === oldId)) {
+                await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', oldId));
+              }
+            }
+            for (const prod of state.products) {
+              await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'products', prod.id), prod);
+            }
+            for (const ord of state.orders) {
+              await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'orders', ord.id), ord);
+            }
+            updateCloudSyncIndicator('connected', 'Database Permanen Aktif');
+          }
+
+          renderStoreBrandUI();
+          renderCategoryButtons();
+          renderHazardButtons();
+          renderProductGrid();
+          refreshAdminDashboard();
+          showToast(`Berhasil memulihkan ${state.products.length} produk & data toko ke database permanen!`, 'success');
+        } catch (err) {
+          console.error('Gagal memulihkan JSON:', err);
+          showToast('File JSON rusak atau tidak dapat dibaca.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. EXPOSE FUNCTIONS TO GLOBAL WINDOW FOR INLINE EVENT HANDLERS
+    // =========================================================================
+    Object.assign(window, {
+      state,
+      switchMode,
+      handleAdminAccess,
+      toggleAdminPasswordVisibility,
+      handleAdminLoginSubmit,
+      logoutAdmin,
+      closeModal,
+      filterByCategory,
+      filterByHazard,
+      handleSearchInput,
+      clearSearch,
+      resetFilters,
+      renderProductGrid,
+      openProductDetail,
+      addToCart,
+      updateCartItemQty,
+      toggleCartDrawer,
+      copyTextToClipboard,
+      selectShippingOption,
+      selectPaymentOption,
+      selectBankOption,
+      renderCartDrawer,
+      processCheckout,
+      switchAdminSubTab,
+      switchImageInputMode,
+      handleLocalImageUpload,
+      handleUrlImagePreview,
+      handleProductSubmit,
+      editProduct,
+      resetProductForm,
+      deleteProduct,
+      renderAdminProductList,
+      updateOrderFulfillment,
+      exportOrdersCSV,
+      openOrderTrackingModal,
+      handleTrackOrderSearch,
+      clearOrderHistory,
+      toggleShippingOption,
+      togglePaymentOption,
+      handleSaveStoreProfile,
+      handleStoreLogoUpload,
+      resetStoreLogoDefault,
+      resetToDefaultData,
+      exportBackupJSON,
+      importBackupJSON
+    });
+
+    // =========================================================================
+    // 10. TOAST FEEDBACK SYSTEM
+    // =========================================================================
+    // 8. TOAST FEEDBACK SYSTEM
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      let bgClass = 'bg-[#0D2B45] text-white';
+      let iconClass = 'fa-circle-check text-emerald-400';
+
+      if (type === 'error') {
+        bgClass = 'bg-red-600 text-white';
+        iconClass = 'fa-circle-exclamation text-white';
+      } else if (type === 'info') {
+        bgClass = 'bg-slate-800 text-white';
+        iconClass = 'fa-circle-info text-teal-300';
+      }
+
+      toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 animate-fade-in pointer-events-auto`;
+      toast.innerHTML = `<i class="fa-solid ${iconClass} text-base shrink-0"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
